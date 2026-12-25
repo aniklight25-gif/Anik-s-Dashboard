@@ -22,6 +22,14 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#8190a7;ma
 .detail{font-size:14px;line-height:1.55;color:#40536f;margin:0;overflow-wrap:anywhere}
 .save{display:flex;justify-content:center;align-items:center;gap:9px;background:#2463d8;color:#fff;text-decoration:none;border-radius:14px;padding:15px;margin-top:23px;font-weight:700;font-size:14px}
 footer{font-size:11px;color:#9aa8bb;margin-top:20px}
+
+.payment-grid{display:grid;gap:10px}
+.payment-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:left}
+.payment-label{font-size:12px;color:#71819a;margin-bottom:3px}
+.payment-value{font-size:14px;font-weight:700;color:#263c5d;overflow-wrap:anywhere}
+.copy-btn{border:1px solid #d9e5f6;background:#fff;color:#2f6fed;border-radius:10px;padding:8px 10px;font-weight:650;font-size:12px;white-space:nowrap}
+.bank-note{font-size:11px;line-height:1.5;color:#8492a8;margin:10px 2px 0;text-align:left}
+
 @media(max-width:360px){h1{font-size:22px}.card{padding:24px 16px}}
 </style>
 </head>
@@ -41,7 +49,31 @@ footer{font-size:11px;color:#9aa8bb;margin-top:20px}
 </nav>
 <section class="section"><h2>About Me</h2><p class="about">Student at Lincoln University College, Malaysia.</p></section>
 <section class="section"><h2>Address</h2><p class="detail">Gobindaganj, Gaibandha, Rangpur, Bangladesh</p></section>
+
+<section class="section">
+<h2>Payment & Banking</h2>
+<div class="payment-grid">
+<div class="payment-item"><div><div class="payment-label">bKash</div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy</button></div>
+<div class="payment-item"><div><div class="payment-label">Nagad</div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy</button></div>
+<div class="payment-item"><div><div class="payment-label">Bank</div><div class="payment-value">City Bank · Gobindaganj Branch</div></div></div>
+<div class="payment-item"><div><div class="payment-label">Account Holder</div><div class="payment-value">MD MAHAMUD HASAN ANIK</div></div><button class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy</button></div>
+<div class="payment-item"><div><div class="payment-label">Account Number</div><div class="payment-value">2305143892001</div></div><button class="copy-btn" onclick="copyText('2305143892001',this)">Copy</button></div>
+<div class="payment-item"><div><div class="payment-label">Routing Number</div><div class="payment-value">225320581</div></div><button class="copy-btn" onclick="copyText('225320581',this)">Copy</button></div>
+</div>
+<p class="bank-note">Verify the account holder and bank details with the recipient before transferring money. Never share your PIN, OTP, password or card CVV.</p>
+</section>
+
 <a class="save" href="contact.vcf" download>＋&nbsp; Save Contact</a>
 <footer>Tap · Connect · Save</footer>
 </article></main>
+
+<script>
+async function copyText(value,button){
+ const old=button.textContent;
+ try{await navigator.clipboard.writeText(value);}
+ catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+ button.textContent='Copied';setTimeout(()=>button.textContent=old,1400);
+}
+</script>
+
 </body></html>
