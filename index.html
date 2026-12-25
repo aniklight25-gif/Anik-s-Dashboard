@@ -12,6 +12,9 @@
 main{max-width:460px;margin:0 auto}.card{background:#fff;border:1px solid #e7edf6;border-radius:28px;padding:28px 22px 22px;box-shadow:0 18px 55px rgba(36,75,130,.10);text-align:center}
 .avatar{width:116px;height:116px;border-radius:50%;object-fit:cover;border:5px solid #edf4ff;box-shadow:0 4px 18px #dbe7f7}
 h1{font-size:25px;line-height:1.2;margin:17px 0 7px;letter-spacing:-.5px}.uni{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
+.uni-row{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.uni-logo{width:28px;height:28px;border-radius:8px;background:#d9232e;border:1px solid #b91c26;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.uni-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{display:inline-block;margin-top:13px;padding:7px 12px;border-radius:99px;background:#eff5ff;color:#315fae;font-size:12px;font-weight:650}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:25px 0 20px}
 a.action{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#233a5c;background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;font-size:13px;font-weight:650;transition:.15s}
@@ -29,15 +32,15 @@ footer{font-size:11px;color:#9aa8bb;margin-top:20px}
 .payment-value{font-size:14px;font-weight:750;overflow-wrap:anywhere}
 .copy-btn{border:1px solid rgba(30,50,80,.14);background:#fff;color:#263c5d;border-radius:9px;padding:7px 10px;font-weight:700;font-size:11px;white-space:nowrap;flex:none}
 .payment-item.mobile-wallet{background:linear-gradient(110deg,#fff1f8 0%,#fff1f8 49%,#fff5eb 51%,#fff5eb 100%);border:1px solid #ead6e2}
-.wallet-labels{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-bottom:3px}
+.wallet-labels{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-bottom:4px;flex-wrap:wrap}
+.wallet-logo{display:inline-flex;align-items:center;gap:5px;padding:2px 7px 2px 3px;border-radius:7px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+.wallet-logo img{width:17px;height:17px;border-radius:4px;object-fit:contain;display:block}
+.wallet-logo.nagad-box img{background:#000}
 .wallet-bkash{color:#c21870}.wallet-nagad{color:#c65b12}.wallet-divider{color:#9aa4b2}
-.payment-item.bkash{background:#fff3fa;border:1px solid #f7c8e2}
-.bkash .payment-label,.bkash .payment-value{color:#c21870}
-.payment-item.nagad{background:#fff7ed;border:1px solid #fed7aa}
-.nagad .payment-label,.nagad .payment-value{color:#c65b12}
 .payment-item.bank-card{display:block;background:#fff4f4;border:1px solid #f0caca;border-top:4px solid #c62836;padding:13px}
 .bank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.bank-title-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.bank-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bank-logo{width:28px;height:28px;border-radius:8px;background:#b51f2b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .bank-brand{font-size:14px;font-weight:800;letter-spacing:.15px;color:#b51f2b}
 .bank-sub{font-size:9px;color:#74839a;margin:0;font-weight:600}
 .bank-field .payment-label{font-size:9px;letter-spacing:.45px;text-transform:uppercase;color:#8190a5;margin-bottom:4px}
@@ -54,7 +57,7 @@ footer{font-size:11px;color:#9aa8bb;margin-top:20px}
 
 @media(max-width:360px){h1{font-size:22px}.card{padding:24px 16px}}
 
-/* Subtle enhancements & animations (preserving original layout & palette) */
+/* Subtle enhancements & animations */
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .card{animation:cardIn .55s cubic-bezier(.22,1,.36,1) both}
 .avatar{transition:transform .25s ease,box-shadow .25s ease}
@@ -81,7 +84,15 @@ a.action:active,.save:active,.copy-btn:active{transform:scale(.97)}
 <main><article class="card">
 <img class="avatar" src="profile.webp" alt="Profile photo of Md Mahamud Hasan Anik">
 <h1>Md Mahamud Hasan Anik</h1>
-<p class="uni">Student · Lincoln University College, Malaysia<span class="program-line">Bachelor of Information Technology</span></p>
+<p class="uni">
+  <span class="uni-row">
+    <span class="uni-logo" aria-hidden="true">
+      <img src="luc-logo.png" alt="Lincoln University College">
+    </span>
+    <span>Student · Lincoln University College, Malaysia</span>
+  </span>
+  <span class="program-line">Bachelor of Information Technology</span>
+</p>
 <span class="tag">Digital Contact Card</span>
 <div class="card-tools"><button type="button" class="tool-btn" onclick="openQR()">QR Code</button><button type="button" class="tool-btn" onclick="shareCard()">Share</button></div>
 <nav class="actions" aria-label="Contact links">
@@ -98,9 +109,9 @@ a.action:active,.save:active,.copy-btn:active{transform:scale(.97)}
 <section class="section">
 <h2>Payment & Banking</h2>
 <div class="payment-grid">
-<div class="payment-item mobile-wallet"><div><div class="wallet-labels"><span class="wallet-bkash">bKash</span><span class="wallet-divider">/</span><span class="wallet-nagad">Nagad</span></div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button></div>
+<div class="payment-item mobile-wallet"><div><div class="wallet-labels"><span class="wallet-logo wallet-bkash"><img src="bkash-logo.png" alt="bKash">bKash</span><span class="wallet-divider">/</span><span class="wallet-logo nagad-box wallet-nagad"><img src="nagad-logo.png" alt="Nagad">Nagad</span></div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button></div>
 <div class="payment-item bank-card">
-  <div class="bank-head"><div class="bank-title-line"><div class="bank-brand">THE CITY BANK</div><div class="bank-sub">Gobindaganj Branch</div></div><div class="bank-chip" aria-hidden="true"></div></div>
+  <div class="bank-head"><div class="bank-title-line"><span class="bank-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10h18M5 10v7m4-7v7m6-7v7m4-7v7M2 20h20M12 3l10 5H2l10-5Z"/></svg></span><div class="bank-brand">THE CITY BANK</div><div class="bank-sub">Gobindaganj Branch</div></div><div class="bank-chip" aria-hidden="true"></div></div>
   <div class="bank-details">
     <div class="bank-field wide"><div class="payment-label">Account Holder</div><div class="payment-value">MD MAHAMUD HASAN ANIK</div><button class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy name</button></div>
     <div class="bank-field"><div class="payment-label">Account Number</div><div class="payment-value">2305143892001</div><button class="copy-btn" onclick="copyText('2305143892001',this)">Copy</button></div>
