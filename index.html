@@ -467,4 +467,296 @@ footer {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 24px;
-  
+  padding: 24px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transform: scale(0.92);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-backdrop.open .modal { transform: scale(1); }
+.modal h3 { margin: 0 0 6px; font-size: 17px; }
+.modal p { margin: 0 0 16px; font-size: 12.5px; color: var(--muted); }
+.qr-box {
+  background: #fff;
+  padding: 14px;
+  border-radius: 16px;
+  display: inline-block;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.qr-box img { width: 180px; height: 180px; display: block; }
+.modal-close {
+  width: 100%;
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+@media (max-width: 360px) {
+  h1 { font-size: 21px; }
+  .card { padding: 20px 16px; }
+  .bank-details { grid-template-columns: 1fr; }
+  .bank-field.wide { grid-column: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<main>
+  <article class="card">
+    <div class="topbar reveal d-1">
+      <button class="icon-btn" id="qrBtn" aria-label="Show QR Code" title="Show QR Code">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h1"/></svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+
+    <div class="avatar-wrap reveal d-1">
+      <div class="avatar-ring" aria-hidden="true"></div>
+      <img class="avatar" src="profile.webp" alt="Profile photo of Md Mahamud Hasan Anik">
+      <span class="status-dot" title="Available"></span>
+    </div>
+
+    <div class="reveal d-2">
+      <h1>Md Mahamud Hasan Anik</h1>
+      <p class="program">Bachelor of Information Technology</p>
+      <p class="uni">Lincoln University College, Malaysia</p>
+      <span class="tag">✨ Digital Contact Card</span>
+    </div>
+
+    <nav class="actions reveal d-3" aria-label="Contact links">
+      <a class="action" href="tel:+8801989683236">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 3.2 2 2 0 0 1 4.1 1h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.2 9.2a16 16 0 0 0 7.6 7.6l1.8-1.8a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2z"/></svg>
+        Call
+      </a>
+      <a class="action" href="https://wa.me/8801722381869" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 8.5c.5 2.5 2.5 4.5 5 5"/></svg>
+        WhatsApp
+      </a>
+      <a class="action" href="https://www.facebook.com/share/19FSzpe1D7/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7V14h2.8v8z"/></svg>
+        Facebook
+      </a>
+      <a class="action" href="https://www.instagram.com/anik_mahamud03/" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        Instagram
+      </a>
+      <a class="action" href="mailto:mahamudhasananik2016@gmail.com">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Email
+      </a>
+      <a class="action" href="https://www.google.com/maps/search/?api=1&query=Gobindaganj%2C+Gaibandha%2C+Rangpur%2C+Bangladesh" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Location
+      </a>
+    </nav>
+
+    <section class="section reveal d-4">
+      <h2>About Me</h2>
+      <p class="about">Pursuing a <strong>Bachelor of Information Technology</strong> at Lincoln University College, Malaysia. Always open to connecting and collaborating.</p>
+    </section>
+
+    <section class="section reveal d-4">
+      <h2>Address</h2>
+      <p class="detail">Gobindaganj, Gaibandha, Rangpur, Bangladesh</p>
+    </section>
+
+    <section class="section reveal d-5">
+      <h2>Payment &amp; Banking</h2>
+      <div class="payment-grid">
+        <div class="payment-item mobile-wallet">
+          <div>
+            <div class="wallet-labels">
+              <span class="wallet-bkash">bKash</span>
+              <span class="wallet-divider">/</span>
+              <span class="wallet-nagad">Nagad</span>
+            </div>
+            <div class="payment-value">01989683236</div>
+          </div>
+          <button class="copy-btn" onclick="copyText('01989683236', this, 'Number copied!')">Copy</button>
+        </div>
+
+        <div class="payment-item bank-card">
+          <div class="bank-head">
+            <div class="bank-title-line">
+              <div class="bank-brand">THE CITY BANK</div>
+              <div class="bank-sub">Gobindaganj Branch</div>
+            </div>
+            <div class="bank-chip" aria-hidden="true"></div>
+          </div>
+          <div class="bank-details">
+            <div class="bank-field wide">
+              <div class="payment-label">Account Holder</div>
+              <div class="payment-value">MD MAHAMUD HASAN ANIK</div>
+              <button class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK', this, 'Account name copied!')">Copy name</button>
+            </div>
+            <div class="bank-field">
+              <div class="payment-label">Account Number</div>
+              <div class="payment-value">2305143892001</div>
+              <button class="copy-btn" onclick="copyText('2305143892001', this, 'Account number copied!')">Copy</button>
+            </div>
+            <div class="bank-field">
+              <div class="payment-label">Routing Number</div>
+              <div class="payment-value">225320581</div>
+              <button class="copy-btn" onclick="copyText('225320581', this, 'Routing number copied!')">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="bank-note">Please verify the recipient and account details before making a transfer. Never share your PIN, OTP, password or card CVV.</p>
+    </section>
+
+    <div class="bottom-actions reveal d-6">
+      <button class="save" onclick="downloadVCard()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Save Contact
+      </button>
+      <button class="share-btn" onclick="shareCard()" aria-label="Share Card" title="Share Card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </div>
+
+    <footer class="reveal d-6">Tap · Connect · Save</footer>
+  </article>
+</main>
+
+<!-- QR Code Modal -->
+<div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeQR()">
+  <div class="modal">
+    <h3>Scan to Connect</h3>
+    <p>Open this digital card on any device</p>
+    <div class="qr-box">
+      <img id="qrImg" alt="QR Code">
+    </div>
+    <button class="modal-close" onclick="closeQR()">Close</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
+
+async function copyText(value, button, msg) {
+  const old = button.textContent;
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch (e) {
+    const t = document.createElement('textarea');
+    t.value = value;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
+  }
+  button.textContent = 'Copied ✓';
+  button.classList.add('copied');
+  showToast(msg || 'Copied to clipboard!');
+  setTimeout(() => {
+    button.textContent = old;
+    button.classList.remove('copied');
+  }, 1500);
+}
+
+/* Auto-generate vCard without needing external contact.vcf */
+function downloadVCard() {
+  const vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Anik;Md Mahamud Hasan;;;',
+    'FN:Md Mahamud Hasan Anik',
+    'ORG:Lincoln University College, Malaysia',
+    'TITLE:Bachelor of Information Technology',
+    'TEL;TYPE=CELL:+8801989683236',
+    'EMAIL:mahamudhasananik2016@gmail.com',
+    'ADR;TYPE=HOME:;;Gobindaganj;Gaibandha;Rangpur;;Bangladesh',
+    'URL:' + window.location.href,
+    'END:VCARD'
+  ].join('\n');
+
+  const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Md_Mahamud_Hasan_Anik.vcf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Contact file downloaded!');
+}
+
+/* Share API */
+async function shareCard() {
+  const data = {
+    title: 'Md Mahamud Hasan Anik | Digital Card',
+    text: 'Bachelor of Information Technology · Lincoln University College, Malaysia',
+    url: window.location.href
+  };
+  if (navigator.share) {
+    try { await navigator.share(data); } catch (e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Card link copied!');
+    } catch (e) {
+      showToast('Copy the URL from your browser');
+    }
+  }
+}
+
+/* Theme Toggle */
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeColorMeta = document.getElementById('theme-color');
+const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+const sunSVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  themeIcon.innerHTML = t === 'dark' ? sunSVG : moonSVG;
+  themeColorMeta.setAttribute('content', t === 'dark' ? '#0b1120' : '#eef5ff');
+  localStorage.setItem('card-theme', t);
+}
+applyTheme(localStorage.getItem('card-theme') || 'light');
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+/* QR Modal */
+const qrModal = document.getElementById('qrModal');
+const qrImg = document.getElementById('qrImg');
+document.getElementById('qrBtn').addEventListener('click', () => {
+  const url = encodeURIComponent(window.location.href);
+  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${url}`;
+  qrModal.classList.add('open');
+});
+function closeQR() { qrModal.classList.remove('open'); }
+</script>
+
+</body>
+</html>
