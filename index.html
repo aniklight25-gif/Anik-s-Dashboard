@@ -11,25 +11,44 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(155deg,#e9f1ff 0%,#f7faff 52%,#eef6ff 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh;padding:24px 14px 68px}
-main{max-width:460px;margin:0 auto}
+
+/* Loading Screen */
+.loader-screen{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(155deg,#e9f1ff 0%,#f7faff 52%,#eef6ff 100%);transition:opacity .45s ease,visibility .45s ease}
+.loader-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-shield-wrap{width:86px;height:86px;border-radius:24px;background:#fff;border:1.5px solid #bfdbfe;box-shadow:0 16px 36px rgba(18,59,112,.16);display:flex;align-items:center;justify-content:center;padding:10px;animation:shieldPulse 1.3s ease-in-out infinite}
+.loader-shield-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.loader-fallback{width:100%;height:100%;border-radius:16px;background:#123b70;color:#fff;font-weight:900;font-size:28px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.loader-label{font-size:12px;font-weight:750;letter-spacing:.8px;color:#123b70;text-transform:uppercase}
+@keyframes shieldPulse{0%,100%{transform:scale(1);box-shadow:0 14px 32px rgba(18,59,112,.14)}50%{transform:scale(1.07);box-shadow:0 20px 42px rgba(37,99,235,.24)}}
+
+main{max-width:460px;margin:0 auto;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .5s ease,transform .5s ease}
+main.revealed{opacity:1;transform:translateY(0) scale(1)}
+
 .card{background:rgba(255,255,255,.94);border:1px solid #e6edf7;border-radius:28px;padding:24px 20px;box-shadow:0 18px 50px rgba(32,68,125,.10);text-align:center}
 .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 22px rgba(37,99,235,.16);background:#eaf0f8}
+.avatar-fallback{width:112px;height:112px;border-radius:50%;margin:0 auto;border:4px solid #fff;box-shadow:0 8px 22px rgba(37,99,235,.16);background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:850}
 h1{font-size:25px;line-height:1.18;margin:14px 0 8px;letter-spacing:-.5px;font-weight:800}
 .uni{font-size:14px;color:#475569;line-height:1.45;margin:0}
 .uni-row{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.uni-logo{width:24px;height:24px;border-radius:6px;background:#d9232e;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.uni-logo{width:24px;height:24px;border-radius:6px;background:#d9232e;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none;color:#fff;font-size:10px;font-weight:800}
 .uni-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .program-line{display:block;font-size:14px;font-weight:700;color:var(--blue);margin-top:4px}
-.english-badge{display:inline-flex;align-items:center;gap:10px;margin-top:13px;padding:9px 14px;border:1px solid #bfdbfe;border-radius:14px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);text-align:left;box-shadow:0 5px 15px rgba(37,99,235,.07)}
-.cambridge-mark{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#123b70;color:white;font-size:20px;font-weight:900}
+
+.english-badge{display:inline-flex;align-items:center;gap:10px;margin-top:13px;padding:9px 14px;border:1px solid #bfdbfe;border-radius:14px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);text-align:left;box-shadow:0 5px 15px rgba(37,99,235,.07);cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;font-family:inherit}
+.english-badge:hover{transform:translateY(-1.5px);box-shadow:0 10px 22px rgba(37,99,235,.14);border-color:#93c5fd}
+.english-badge:active{transform:scale(.98)}
+.cambridge-mark{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;border:1px solid #dbeafe;padding:3px;overflow:hidden;flex:none;color:#123b70;font-size:15px;font-weight:900}
+.cambridge-mark img{width:100%;height:100%;object-fit:contain;display:block}
 .english-copy{display:flex;flex-direction:column;gap:3px}
 .english-copy strong{font-size:11.5px;color:#172b4d}
 .english-copy small{font-size:10px;color:#64748b}
 .english-score{font-size:20px;color:#2563eb;font-weight:850;margin-left:4px}
+
 .pill-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
 .tool-btn{border-radius:999px;padding:7px 14px;font-size:12px;font-weight:650;border:1px solid #e2e8f0;background:#fff;color:#1e293b;cursor:pointer;transition:.16s ease}
 .tool-btn:hover{background:#f1f5f9;border-color:#cbd5e1}
 .tool-btn:active{transform:scale(.97)}
+
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:22px 0}
 a.action{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:#172b4d;font-size:14px;font-weight:700;padding:13px 12px;border-radius:16px;border:1.5px solid transparent;box-shadow:0 6px 16px rgba(15,23,42,.05);transition:transform .16s ease,box-shadow .16s ease;min-width:0}
 a.action:hover{transform:translateY(-1.5px);box-shadow:0 10px 22px rgba(15,23,42,.09)}
@@ -42,6 +61,7 @@ a.action:active{transform:scale(.97)}
 .act-ig{background:linear-gradient(120deg,#fff1f2,#fdf4ff 52%,#fff7ed);border-color:#f5b4d0!important;color:#b52d68!important}
 .act-mail{background:linear-gradient(120deg,#fff5f5,#f8f7ff 55%,#effcf6);border-color:#fbcfe8!important;color:#334155!important}
 .act-loc{background:linear-gradient(135deg,#f0fdf4,#eff6ff);border-color:#bfdbfe!important;color:#0f172a!important}
+
 .section{text-align:left;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
 h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;margin:0 0 10px;font-weight:750}
 .personal-box{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:15px 16px;border-radius:18px;background:linear-gradient(120deg,#eef6ff,#f8f7ff 52%,#fff1f7);border:1.5px solid #e9b8d4;box-shadow:0 8px 22px rgba(37,99,235,.06)}
@@ -50,8 +70,9 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 .blood-col{flex:0 0 auto;text-align:right;margin-left:auto}
 .p-label{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;font-weight:750;color:#475569;margin-bottom:6px}
 .blood-col .p-label{justify-content:flex-end}
+.blood-heart{color:#dc2626;font-size:13px;line-height:1;filter:drop-shadow(0 1px 3px rgba(220,38,38,.3))}
 .p-val{font-size:13.5px;line-height:1.42;font-weight:650;color:#172b4d;white-space:nowrap}
-.p-val.blood{font-weight:750}
+.p-val.blood{font-weight:800;color:#b91c1c}
 
 /* Swipeable mobile banking */
 .wallet-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:17px;overscroll-behavior-x:contain}
@@ -61,14 +82,18 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 .wallet-labels{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
 .wallet-logo{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:8px;background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.08)}
 .wallet-logo img{width:23px;height:20px;object-fit:contain;display:block}
+.wallet-fallback-tag{font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:#f1f5f9;color:#334155}
 .wallet-divider{color:#64748b}
 .wallet-bkash{color:#d11268}
 .wallet-nagad{color:#d96212}
 .payment-value{font-size:15px;font-weight:800;color:#172b4d;font-variant-numeric:tabular-nums;white-space:nowrap}
-.copy-btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:10px;padding:8px 11px;font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;flex:none;transition:.15s ease}
+
+/* Smart Copy Button */
+.copy-btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:10px;padding:8px 11px;font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;flex:none;transition:transform .16s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease}
 .copy-btn:hover{background:#f8fafc}
-.copy-btn:active{transform:scale(.96)}
-.copy-btn.is-copied{background:#16a34a;border-color:#16a34a;color:#fff}
+.copy-btn:active{transform:scale(.95)}
+.copy-btn.is-copied{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;transform:scale(1.04);box-shadow:0 6px 16px rgba(22,163,74,.32)}
+
 .rocket-wallet{background:linear-gradient(125deg,#f3e8ff 0%,#e9d5ff 48%,#ddd6fe 100%);border:1.5px solid #c4b5fd;box-shadow:0 8px 20px rgba(124,58,237,.12)}
 .rocket-heading{display:flex;align-items:center;gap:9px;margin-bottom:5px}
 .rocket-logo{width:76px;height:37px;display:flex;align-items:center;justify-content:flex-start;flex:none;background:rgba(255,255,255,.8);border-radius:8px;padding:3px 5px}
@@ -78,32 +103,74 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 .rocket-wallet .payment-value{color:#581c87}
 .rocket-wallet .copy-btn{border-color:#c4b5fd;color:#6b21a8}
 .slider-hint{display:flex;justify-content:space-between;padding:8px 5px 0;color:#94a3b8;font-size:10px;font-weight:650}
+
 .payment-grid{display:grid;gap:11px}
-.bank-card{border-radius:16px;padding:15px 16px;text-align:left;background:linear-gradient(155deg,#fff5f5 0%,#ffe9ee 62%,#ffdce3 100%);border:1px solid #f2c2cb;border-top:4px solid #d61f3c;box-shadow:0 12px 26px rgba(190,24,60,.10)}
+
+/* Bank Account Slider */
+.bank-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:16px;overscroll-behavior-x:contain}
+.bank-slider::-webkit-scrollbar{display:none}
+.bank-card{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:16px;padding:15px 16px;text-align:left;background:linear-gradient(155deg,#fff5f5 0%,#ffe9ee 62%,#ffdce3 100%);border:1px solid #f2c2cb;border-top:4px solid #d61f3c;box-shadow:0 12px 26px rgba(190,24,60,.10);display:flex;flex-direction:column;justify-content:space-between}
+.bank-card.prime-card{background:linear-gradient(155deg,#f0fdf4 0%,#dcfce7 60%,#bbf7d0 100%);border-color:#86efac;border-top-color:#0f766e;box-shadow:0 12px 26px rgba(15,118,110,.12)}
 .bank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
 .bank-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.bank-logo{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid #f1c4cd;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex:none}
+.bank-logo{width:34px;height:28px;border-radius:8px;background:#fff;border:1px solid #f1c4cd;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex:none}
+.prime-card .bank-logo{width:46px;border-color:#86efac}
 .bank-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.bank-logo-fallback{font-size:9px;font-weight:900;letter-spacing:.4px;color:#b91c34;padding:0 2px;line-height:1.1;text-align:center}
+.prime-card .bank-logo-fallback{color:#0f766e}
 .bank-brand{font-size:14.5px;font-weight:850;letter-spacing:.2px;color:#b91c34}
+.prime-card .bank-brand{color:#0f766e}
 .bank-sub{font-size:10.5px;color:#64748b;font-weight:600}
-.bank-chip{width:30px;height:21px;border-radius:6px;background:linear-gradient(135deg,#b91c34 0 52%,#7f1122 53% 100%)}
+.bank-chip{width:30px;height:21px;border-radius:6px;background:linear-gradient(135deg,#b91c34 0 52%,#7f1122 53% 100%);flex:none}
+.prime-card .bank-chip{background:linear-gradient(135deg,#0f766e 0 52%,#115e59 53% 100%)}
 .bank-details{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;align-items:start}
 .bank-field{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
 .bank-field.wide{grid-column:1/-1}
 .bank-label{font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#64748b;font-weight:750;margin-bottom:4px}
 .bank-val{font-size:13.5px;font-weight:800;color:#7f1d2d;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.prime-card .bank-val{color:#134e4a}
 .bank-field .copy-btn{margin-top:6px;padding:5px 10px;font-size:11px}
+.prime-card .copy-btn{border-color:#5eead4;color:#0f766e}
+.bank-swipe-footer{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(190,24,60,.25);display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;color:#9f1239}
+.prime-card .bank-swipe-footer{border-top-color:rgba(15,118,110,.28);color:#0f766e}
+.bank-swipe-btn{border:none;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:2px 4px;border-radius:6px;transition:background .15s ease}
+.bank-swipe-btn:hover{background:rgba(255,255,255,.55)}
+
 .bank-note{font-size:10.5px;line-height:1.45;color:#7c8ca3;margin:10px 2px 0}
 .save{display:flex;justify-content:center;align-items:center;gap:8px;background:#2463d8;color:#fff;text-decoration:none;border-radius:15px;padding:15px;margin-top:22px;font-weight:750;font-size:14px;box-shadow:0 10px 22px rgba(36,99,216,.24)}
 .save:hover{background:#1d54be}
-footer{font-size:11px;color:#94a3b8;margin-top:18px}
-.toast-msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(14px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:650;opacity:0;pointer-events:none;transition:.22s ease;z-index:120;box-shadow:0 12px 28px rgba(15,23,42,.26);max-width:90vw;text-align:center}
+footer{font-size:11px;color:#94a3b8;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+
+/* Secret Easter Egg Bird */
+.easter-bird-btn{border:none;background:rgba(255,255,255,.78);border:1px solid #e2e8f0;border-radius:999px;padding:2px 8px;font-size:13px;line-height:1.3;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:#475569;font-weight:700;transition:transform .16s ease,background .16s ease}
+.easter-bird-btn:hover{transform:scale(1.08);background:#eff6ff}
+.easter-bird-btn:active{transform:scale(.94)}
+.easter-counter{font-size:10px;color:#2563eb;font-weight:800}
+
+/* Toast */
+.toast-msg{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(14px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:650;opacity:0;pointer-events:none;transition:.22s ease;z-index:220;box-shadow:0 12px 28px rgba(15,23,42,.26);max-width:90vw;text-align:center}
 .toast-msg.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.qr-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:18px;z-index:110}
-.qr-backdrop.open{display:flex}
-.qr-box{background:#fff;border-radius:20px;padding:20px;max-width:300px;width:100%;text-align:center}
+
+/* Modals (QR, Certificate, Secret) */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:160;opacity:0;transition:opacity .28s ease}
+.modal-backdrop.open{display:flex;opacity:1}
+.modal-box{background:#fff;border-radius:22px;padding:20px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,.32);transform:scale(.92) translateY(12px);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.modal-backdrop.open .modal-box{transform:scale(1) translateY(0)}
+.modal-box.wide-modal{max-width:680px;padding:18px}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.modal-title{font-weight:800;font-size:15px;color:var(--ink)}
+.modal-x{border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.modal-x:hover{background:#e2e8f0}
 .qr-box img{width:180px;height:180px;display:block;margin:10px auto 14px}
-.qr-close{border:none;background:#eff5ff;color:#1e3a8a;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;cursor:pointer;width:100%}
+.modal-close-btn{border:none;background:#eff5ff;color:#1e3a8a;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;cursor:pointer;width:100%;margin-top:12px}
+.modal-close-btn:hover{background:#dbeafe}
+
+.cert-stage{position:relative;max-height:70vh;overflow:auto;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;padding:8px}
+.cert-img{width:100%;height:auto;display:block;border-radius:10px;cursor:zoom-in;transition:transform .28s ease;transform-origin:center center}
+.cert-img.zoomed{transform:scale(1.85);cursor:zoom-out}
+.cert-hint{font-size:11px;color:#64748b;margin-top:8px;font-weight:600}
+.modal-fallback{padding:36px 18px;border-radius:14px;background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1.5px dashed #93c5fd;color:#1e3a8a;font-size:13px;font-weight:700;line-height:1.5}
+
 @media(max-width:410px){
 .personal-box{flex-direction:column;gap:12px}
 .blood-col{text-align:left;margin-left:0}
@@ -120,26 +187,44 @@ h1{font-size:23px}
 </style>
 </head>
 <body>
-<main>
+
+<!-- Website Loading Animation -->
+<div class="loader-screen" id="loaderScreen" aria-hidden="true">
+  <div class="loader-shield-wrap">
+    <img src="cambridge-shield.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'shieldLoader')">
+    <div class="loader-fallback" id="shieldLoaderFallback" style="display:none">C</div>
+  </div>
+  <div class="loader-label">Loading Contact Card...</div>
+</div>
+
+<main id="mainContent">
 <article class="card">
-<img class="avatar" src="profile.webp" alt="Profile photo of Md Mahamud Hasan Anik">
+<img class="avatar" id="profileAvatar" src="profile.webp" alt="Profile photo of Md Mahamud Hasan Anik" onerror="handleImageFallback(this,'avatar')">
+<div class="avatar-fallback" id="avatarFallback" style="display:none">MA</div>
+
 <h1>Md Mahamud Hasan Anik</h1>
 <p class="uni">
 <span class="uni-row">
-<span class="uni-logo"><img src="luc-logo.png" alt="Lincoln University College"></span>
-<span>Student · Lincoln University College, Malaysia</span>
+<span class="uni-logo" id="lucLogoWrap">
+  <img src="luc-logo.png" alt="Lincoln University College" onerror="handleImageFallback(this,'luc')">
+  <span id="lucFallback" style="display:none">LUC</span>
+</span>
+<span>Lincoln University College, Malaysia</span>
 </span>
 <span class="program-line">Bachelor of Information Technology</span>
 </p>
 
-<div class="english-badge" aria-label="Cambridge English B2, score 161">
-<span class="cambridge-mark">C</span>
+<button type="button" class="english-badge" onclick="openCertModal()" aria-label="Cambridge English B2 Upper Intermediate, score 161. Click to view certificate">
+<span class="cambridge-mark" id="cambridgeMark">
+  <img src="cambridge-shield.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'cambridge')">
+  <span id="cambridgeFallback" style="display:none">C</span>
+</span>
 <span class="english-copy">
 <strong>Cambridge English</strong>
 <small>B2 · Upper Intermediate</small>
 </span>
 <span class="english-score">161</span>
-</div>
+</button>
 
 <div class="pill-row">
 <button type="button" class="tool-btn" onclick="openQR()">QR Code</button>
@@ -176,7 +261,7 @@ h1{font-size:23px}
 </span><span>Email</span>
 </a>
 
-<a class="action act-loc" href="https://www.google.com/maps/search/?api=1&query=Gobindaganj%2C+Gaibandha%2C+Rangpur%2C+Bangladesh" target="_blank" rel="noopener">
+<a class="action act-loc" href="https://www.google.com/maps/search/?api=1&query=Gobindaganj%2C+Gaibandha%2C+Rangpur" target="_blank" rel="noopener">
 <span class="action-icon"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt=""></span><span>Location</span>
 </a>
 </nav>
@@ -186,10 +271,10 @@ h1{font-size:23px}
 <div class="personal-box">
 <div class="addr-col">
 <div class="p-label"><span style="color:#0ea5e9">◎</span> Address</div>
-<div class="p-val">Gobindaganj, Gaibandha, Rangpur, Bangladesh</div>
+<div class="p-val">Gobindaganj, Gaibandha, Rangpur</div>
 </div>
 <div class="blood-col">
-<div class="p-label"><span style="color:#e11d48">💧</span> Blood Group</div>
+<div class="p-label"><span class="blood-heart">♥</span> Blood Group</div>
 <div class="p-val blood">A+ (Positive)</div>
 </div>
 </div>
@@ -204,9 +289,15 @@ h1{font-size:23px}
 <div class="wallet-slide mobile-wallet">
 <div>
 <div class="wallet-labels">
-<span class="wallet-logo wallet-bkash"><img src="bkash-logo.png" alt="bKash">bKash</span>
+<span class="wallet-logo wallet-bkash">
+  <img src="bkash-logo.png" alt="bKash" onerror="handleWalletLogoFallback(this,'bKash')">
+  <span>bKash</span>
+</span>
 <span class="wallet-divider">/</span>
-<span class="wallet-logo wallet-nagad"><img src="nagad-logo.png" alt="Nagad">Nagad</span>
+<span class="wallet-logo wallet-nagad">
+  <img src="nagad-logo.png" alt="Nagad" onerror="handleWalletLogoFallback(this,'Nagad')">
+  <span>Nagad</span>
+</span>
 </div>
 <div class="payment-value">01989683236</div>
 </div>
@@ -216,7 +307,9 @@ h1{font-size:23px}
 <div class="wallet-slide rocket-wallet">
 <div>
 <div class="rocket-heading">
-<span class="rocket-logo"><img src="rocket-logo.png" alt="Rocket"></span>
+<span class="rocket-logo">
+  <img src="rocket-logo.png" alt="Rocket" onerror="handleWalletLogoFallback(this,'Rocket')">
+</span>
 <span class="rocket-name">ROCKET</span>
 </div>
 <div class="rocket-subtitle">Dutch-Bangla Bank Mobile Banking</div>
@@ -228,35 +321,103 @@ h1{font-size:23px}
 </div>
 <div class="slider-hint"><span>← bKash / Nagad</span><span>Swipe for Rocket →</span></div>
 
-<div class="bank-card">
-<div class="bank-head">
-<div class="bank-title-line">
-<span class="bank-logo"><img src="citybank-logo.png" alt="The City Bank" onerror="this.style.display='none'"></span>
-<div class="bank-brand">THE CITY BANK</div>
-<div class="bank-sub">Gobindaganj Branch</div>
-</div>
-<div class="bank-chip"></div>
-</div>
+<!-- Bank Account Slider -->
+<div class="bank-slider" id="bankSlider" aria-label="Swipe between City Bank and Prime Bank cards">
 
-<div class="bank-details">
-<div class="bank-field wide">
-<div class="bank-label">Account Holder</div>
-<div class="bank-val">MD MAHAMUD HASAN ANIK</div>
-<button type="button" class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy name</button>
-</div>
+  <!-- City Bank Card -->
+  <div class="bank-card city-card" id="cityBankCard">
+    <div>
+      <div class="bank-head">
+        <div class="bank-title-line">
+          <span class="bank-logo">
+            <img src="citybank-logo.png" alt="The City Bank" onerror="handleBankLogoFallback(this,'CITY BANK')">
+          </span>
+          <div class="bank-brand">THE CITY BANK</div>
+          <div class="bank-sub">Gobindaganj Branch</div>
+        </div>
+        <div class="bank-chip"></div>
+      </div>
 
-<div class="bank-field">
-<div class="bank-label">Account Number</div>
-<div class="bank-val">2305143892001</div>
-<button type="button" class="copy-btn" onclick="copyText('2305143892001',this)">Copy</button>
-</div>
+      <div class="bank-details">
+        <div class="bank-field wide">
+          <div class="bank-label">Account Holder</div>
+          <div class="bank-val">MD MAHAMUD HASAN ANIK</div>
+          <button type="button" class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy name</button>
+        </div>
 
-<div class="bank-field">
-<div class="bank-label">Routing Number</div>
-<div class="bank-val">225320581</div>
-<button type="button" class="copy-btn" onclick="copyText('225320581',this)">Copy</button>
-</div>
-</div>
+        <div class="bank-field">
+          <div class="bank-label">Account Number</div>
+          <div class="bank-val">2305143892001</div>
+          <button type="button" class="copy-btn" onclick="copyText('2305143892001',this)">Copy</button>
+        </div>
+
+        <div class="bank-field">
+          <div class="bank-label">Routing Number</div>
+          <div class="bank-val">225320581</div>
+          <button type="button" class="copy-btn" onclick="copyText('225320581',this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bank-swipe-footer">
+      <span>City Bank PLC</span>
+      <button type="button" class="bank-swipe-btn" onclick="scrollBankSlider('prime')">Swipe for Prime Bank →</button>
+    </div>
+  </div>
+
+  <!-- Prime Bank Card -->
+  <div class="bank-card prime-card" id="primeBankCard">
+    <div>
+      <div class="bank-head">
+        <div class="bank-title-line">
+          <span class="bank-logo">
+            <img src="primebank-logo.png" alt="Prime Bank PLC" onerror="handleBankLogoFallback(this,'PRIME BANK')">
+          </span>
+          <div class="bank-brand">PRIME BANK PLC</div>
+          <div class="bank-sub">Dhaka Head Office</div>
+        </div>
+        <div class="bank-chip"></div>
+      </div>
+
+      <div class="bank-details">
+        <div class="bank-field wide">
+          <div class="bank-label">Account Holder</div>
+          <div class="bank-val">MD MAHAMUD HASAN ANIK</div>
+          <button type="button" class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy name</button>
+        </div>
+
+        <div class="bank-field">
+          <div class="bank-label">Account Number</div>
+          <div class="bank-val">2901227026537</div>
+          <button type="button" class="copy-btn" onclick="copyText('2901227026537',this)">Copy</button>
+        </div>
+
+        <div class="bank-field">
+          <div class="bank-label">Routing Number</div>
+          <div class="bank-val">170272689</div>
+          <button type="button" class="copy-btn" onclick="copyText('170272689',this)">Copy</button>
+        </div>
+
+        <div class="bank-field">
+          <div class="bank-label">Branch</div>
+          <div class="bank-val">Dhaka Head Office</div>
+          <button type="button" class="copy-btn" onclick="copyText('Dhaka Head Office',this)">Copy</button>
+        </div>
+
+        <div class="bank-field">
+          <div class="bank-label">Account Type</div>
+          <div class="bank-val">Savings</div>
+          <button type="button" class="copy-btn" onclick="copyText('Savings',this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bank-swipe-footer">
+      <button type="button" class="bank-swipe-btn" onclick="scrollBankSlider('city')">← Swipe back to City Bank</button>
+      <span>Prime Bank PLC</span>
+    </div>
+  </div>
+
 </div>
 </div>
 
@@ -264,15 +425,63 @@ h1{font-size:23px}
 </section>
 
 <a class="save" href="#" onclick="downloadInlineVCard(event)">＋&nbsp; Save Contact</a>
-<footer>Tap · Connect · Save</footer>
+<footer>
+  <span>Tap · Connect · Save</span>
+  <button type="button" class="easter-bird-btn" id="easterBirdBtn" onclick="handleBirdClick()" aria-label="Secret Easter Egg">
+    <span>🕊️</span>
+    <span class="easter-counter" id="easterCounter"></span>
+  </button>
+</footer>
 </article>
 </main>
 
-<div class="qr-backdrop" id="qrBackdrop" onclick="if(event.target===this)closeQR()">
-<div class="qr-box">
-<div style="font-weight:800;font-size:15px">Scan Contact Card</div>
+<!-- QR Modal -->
+<div class="modal-backdrop" id="qrBackdrop" onclick="if(event.target===this)closeQR()">
+<div class="modal-box qr-box">
+<div class="modal-top">
+  <div class="modal-title">Scan Contact Card</div>
+  <button type="button" class="modal-x" onclick="closeQR()" aria-label="Close QR modal">✕</button>
+</div>
 <img id="qrImage" alt="QR Code">
-<button type="button" class="qr-close" onclick="closeQR()">Close</button>
+<button type="button" class="modal-close-btn" onclick="closeQR()">Close</button>
+</div>
+</div>
+
+<!-- Linguaskill Certificate Modal -->
+<div class="modal-backdrop" id="certBackdrop" onclick="if(event.target===this)closeCertModal()">
+<div class="modal-box wide-modal">
+<div class="modal-top">
+  <div class="modal-title">Linguaskill Certificate · B2 (161)</div>
+  <button type="button" class="modal-x" onclick="closeCertModal()" aria-label="Close certificate modal">✕</button>
+</div>
+<div class="cert-stage">
+  <img class="cert-img" id="certImage" src="linguaskill-certificate.jpg" alt="Cambridge Linguaskill Certificate" onclick="toggleCertZoom(this)" onerror="handleModalImageError(this,'certFallback','Linguaskill Certificate (linguaskill-certificate.jpg) is not uploaded yet.')">
+  <div class="modal-fallback" id="certFallback" style="display:none">
+    Cambridge Linguaskill Certificate (B2 · Score 161)<br>
+    Upload <strong>linguaskill-certificate.jpg</strong> to the repository root to display it here.
+  </div>
+</div>
+<div class="cert-hint" id="certHint">Tap certificate to zoom in / out</div>
+<button type="button" class="modal-close-btn" onclick="closeCertModal()">Close</button>
+</div>
+</div>
+
+<!-- Secret Easter Egg Modal -->
+<div class="modal-backdrop" id="secretBackdrop" onclick="if(event.target===this)closeSecretModal()">
+<div class="modal-box wide-modal">
+<div class="modal-top">
+  <div class="modal-title">🕊️ Secret Memory Unlocked</div>
+  <button type="button" class="modal-x" onclick="closeSecretModal()" aria-label="Close secret modal">✕</button>
+</div>
+<div class="cert-stage">
+  <img class="cert-img" id="secretImage" src="secret-photo.jpg" alt="Secret Photo" onclick="toggleCertZoom(this)" onerror="handleModalImageError(this,'secretFallback','Secret photo (secret-photo.jpg) is not uploaded yet.')">
+  <div class="modal-fallback" id="secretFallback" style="display:none">
+    Secret Photo Unlocked!<br>
+    Upload <strong>secret-photo.jpg</strong> to the repository root to display it here.
+  </div>
+</div>
+<div class="cert-hint">Tap photo to zoom in / out</div>
+<button type="button" class="modal-close-btn" onclick="closeSecretModal()">Close</button>
 </div>
 </div>
 
@@ -280,108 +489,245 @@ h1{font-size:23px}
 
 <script>
 let toastTimer;
+let birdClicks = 0;
+let birdResetTimer;
 
+/* Image Fallback Helpers */
+function handleImageFallback(img, type){
+  img.style.display = 'none';
+  if(type === 'shieldLoader'){
+    const el = document.getElementById('shieldLoaderFallback');
+    if(el) el.style.display = 'flex';
+  }else if(type === 'avatar'){
+    const el = document.getElementById('avatarFallback');
+    if(el) el.style.display = 'flex';
+  }else if(type === 'luc'){
+    const el = document.getElementById('lucFallback');
+    if(el) el.style.display = 'inline';
+  }else if(type === 'cambridge'){
+    const el = document.getElementById('cambridgeFallback');
+    if(el) el.style.display = 'inline';
+  }
+}
+
+function handleWalletLogoFallback(img, label){
+  const tag = document.createElement('span');
+  tag.className = 'wallet-fallback-tag';
+  tag.textContent = label;
+  img.replaceWith(tag);
+}
+
+function handleBankLogoFallback(img, label){
+  const span = document.createElement('span');
+  span.className = 'bank-logo-fallback';
+  span.textContent = label;
+  img.replaceWith(span);
+}
+
+function handleModalImageError(img, fallbackId, message){
+  img.style.display = 'none';
+  const fb = document.getElementById(fallbackId);
+  if(fb){
+    fb.innerHTML = message;
+    fb.style.display = 'block';
+  }
+}
+
+/* Loading Screen Reveal */
+function revealSite(){
+  const loader = document.getElementById('loaderScreen');
+  const main = document.getElementById('mainContent');
+  if(loader) loader.classList.add('hide');
+  if(main) main.classList.add('revealed');
+}
+window.addEventListener('load', () => setTimeout(revealSite, 550));
+setTimeout(revealSite, 2200);
+
+/* Toast */
 function showToast(message){
-const el=document.getElementById('toastMsg');
-el.textContent=message;
-el.classList.add('show');
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>el.classList.remove('show'),1700);
+  const el = document.getElementById('toastMsg');
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1700);
 }
 
-async function copyText(value,button){
-const old=button.textContent;
-try{
-if(navigator.clipboard && window.isSecureContext){
-await navigator.clipboard.writeText(value);
-}else{
-const field=document.createElement('textarea');
-field.value=value;
-field.style.position='fixed';
-field.style.opacity='0';
-document.body.appendChild(field);
-field.select();
-const ok=document.execCommand('copy');
-field.remove();
-if(!ok) throw new Error('Copy failed');
-}
-button.textContent='Copied';
-button.classList.add('is-copied');
-showToast('Copied to clipboard');
-setTimeout(()=>{
-button.textContent=old;
-button.classList.remove('is-copied');
-},1400);
-}catch(error){
-showToast('Copy failed — please select the number manually');
-}
+/* Smart Copy with Fallback */
+async function copyText(value, button){
+  const oldText = button.dataset.origLabel || button.textContent;
+  button.dataset.origLabel = oldText;
+
+  let copied = false;
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(value);
+      copied = true;
+    }
+  }catch(_err){
+    copied = false;
+  }
+
+  if(!copied){
+    try{
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.top = '-9999px';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      copied = document.execCommand('copy');
+      field.remove();
+    }catch(_err){
+      copied = false;
+    }
+  }
+
+  if(copied){
+    if(button._copyTimer) clearTimeout(button._copyTimer);
+    button.textContent = 'Copied ✓';
+    button.classList.add('is-copied');
+    showToast('Copied ✓ — ' + value);
+    button._copyTimer = setTimeout(() => {
+      button.textContent = oldText;
+      button.classList.remove('is-copied');
+    }, 1500);
+  }else{
+    showToast('Copy failed — please select manually');
+  }
 }
 
+/* Bank Slider Navigation */
+function scrollBankSlider(target){
+  const slider = document.getElementById('bankSlider');
+  if(!slider) return;
+  if(target === 'prime'){
+    slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
+  }else{
+    slider.scrollTo({ left: 0, behavior: 'smooth' });
+  }
+}
+
+/* vCard Download */
 function downloadInlineVCard(event){
-event.preventDefault();
-const vcf=[
-'BEGIN:VCARD',
-'VERSION:3.0',
-'N:Anik;Md Mahamud Hasan;;;',
-'FN:Md Mahamud Hasan Anik',
-'ORG:Lincoln University College, Malaysia',
-'TITLE:Bachelor of Information Technology',
-'TEL;TYPE=CELL:+8801989683236',
-'TEL;TYPE=WHATSAPP:+8801722381869',
-'EMAIL:mahamudhasananik2016@gmail.com',
-'ADR;TYPE=HOME:;;Gobindaganj;Gaibandha;Rangpur;;Bangladesh',
-'NOTE:Cambridge English B2, score 161. Blood Group A+.',
-'END:VCARD'
-].join('\r\n');
+  event.preventDefault();
+  const vcf = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:Anik;Md Mahamud Hasan;;;',
+    'FN:Md Mahamud Hasan Anik',
+    'ORG:Lincoln University College, Malaysia',
+    'TITLE:Bachelor of Information Technology',
+    'TEL;TYPE=CELL:+8801989683236',
+    'TEL;TYPE=WHATSAPP:+8801722381869',
+    'EMAIL:mahamudhasananik2016@gmail.com',
+    'ADR;TYPE=HOME:;;Gobindaganj;Gaibandha;Rangpur;;',
+    'NOTE:Cambridge English B2, score 161. Blood Group A+.',
+    'END:VCARD'
+  ].join('\r\n');
 
-const blob=new Blob([vcf],{type:'text/vcard;charset=utf-8'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='Anik-Contact.vcf';
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
-showToast('Contact file downloaded');
+  const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Anik-Contact.vcf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Contact file downloaded');
 }
 
+/* Share */
 async function shareCard(){
-const data={
-title:'Md Mahamud Hasan Anik | Contact Card',
-text:'Bachelor of Information Technology · Lincoln University College, Malaysia',
-url:location.href
-};
+  const data = {
+    title: 'Md Mahamud Hasan Anik | Contact Card',
+    text: 'Bachelor of Information Technology · Lincoln University College, Malaysia',
+    url: location.href
+  };
 
-if(navigator.share){
-try{
-await navigator.share(data);
-return;
-}catch(error){
-if(error.name==='AbortError')return;
-}
+  if(navigator.share){
+    try{
+      await navigator.share(data);
+      return;
+    }catch(error){
+      if(error.name === 'AbortError') return;
+    }
+  }
+
+  try{
+    await navigator.clipboard.writeText(location.href);
+    showToast('Page link copied ✓');
+  }catch(_error){
+    showToast('Copy the page link from your browser address bar');
+  }
 }
 
-try{
-await navigator.clipboard.writeText(location.href);
-showToast('Page link copied');
-}catch(error){
-showToast('Copy the page link from your browser address bar');
-}
-}
-
+/* Modals */
 function openQR(){
-const image=document.getElementById('qrImage');
-image.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href);
-document.getElementById('qrBackdrop').classList.add('open');
+  const image = document.getElementById('qrImage');
+  image.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(location.href);
+  document.getElementById('qrBackdrop').classList.add('open');
 }
-
 function closeQR(){
-document.getElementById('qrBackdrop').classList.remove('open');
+  document.getElementById('qrBackdrop').classList.remove('open');
 }
 
-document.addEventListener('keydown',event=>{
-if(event.key==='Escape')closeQR();
+function openCertModal(){
+  const img = document.getElementById('certImage');
+  img.classList.remove('zoomed');
+  document.getElementById('certBackdrop').classList.add('open');
+}
+function closeCertModal(){
+  const img = document.getElementById('certImage');
+  if(img) img.classList.remove('zoomed');
+  document.getElementById('certBackdrop').classList.remove('open');
+}
+
+function openSecretModal(){
+  const img = document.getElementById('secretImage');
+  img.classList.remove('zoomed');
+  document.getElementById('secretBackdrop').classList.add('open');
+}
+function closeSecretModal(){
+  const img = document.getElementById('secretImage');
+  if(img) img.classList.remove('zoomed');
+  document.getElementById('secretBackdrop').classList.remove('open');
+}
+
+function toggleCertZoom(img){
+  img.classList.toggle('zoomed');
+}
+
+/* Secret Easter Egg (5 clicks within 3 seconds) */
+function handleBirdClick(){
+  birdClicks += 1;
+  const counterEl = document.getElementById('easterCounter');
+  if(counterEl) counterEl.textContent = birdClicks + '/5';
+
+  clearTimeout(birdResetTimer);
+  if(birdClicks >= 5){
+    birdClicks = 0;
+    if(counterEl) counterEl.textContent = '';
+    openSecretModal();
+    return;
+  }
+
+  birdResetTimer = setTimeout(() => {
+    birdClicks = 0;
+    if(counterEl) counterEl.textContent = '';
+  }, 3000);
+}
+
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape'){
+    closeQR();
+    closeCertModal();
+    closeSecretModal();
+  }
 });
 </script>
 </body>
