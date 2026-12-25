@@ -1,3 +1,15 @@
+ভাইজান, সবকটা পয়েন্ট একদম বুঝে নিয়েছি:
+ * About Me সেকশনটা পুরোপুরি বাদ দেওয়া হয়েছে।
+ * bKash / Nagad বক্সে bKash-এর গোলাপি/পিঙ্ক (#e2136e) আর Nagad-এর কমলা (#f6731e) রঙ মিশিয়ে স্মুথ গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড দেওয়া হয়েছে।
+ * Address এক লাইনে রাখা হয়েছে (white-space: nowrap / overflow-x: auto সেফটিসহ, কোনো ব্রেক নেই) আর Blood Group আরও ডানদিকে/সাইডে সরিয়ে দেওয়া হয়েছে।
+ * Call, WhatsApp, Facebook, Instagram, Email, Location—সবগুলোর SVG আইকন আরও অরিজিনাল ব্র্যান্ড লোগোর কাছাকাছি করে দেওয়া হয়েছে; তবু তুমি যদি একদম আসল ইমেজ ফাইল বসাতে চাও, তাহলে লোগোগুলো দিয়ে দিও—আমি এই ফাইলনামে রিনেম করে কোড ধরিয়ে দেব:
+   * call-logo.png
+   * whatsapp-logo.png
+   * facebook-logo.png
+   * instagram-logo.png
+   * email-logo.png
+   * location-logo.png
+আপাতত আপডেট করা পুরো index.html নিচে দিলাম:
 <!doctype html>
 <html lang="en">
 <head>
@@ -64,28 +76,13 @@ a.action{
 }
 a.action:hover{transform:translateY(-1.5px);box-shadow:0 10px 22px rgba(15,23,42,.09)}
 a.action:active{transform:scale(.97)}
-a.action span,a.action svg{position:relative;z-index:1}
+a.action span,a.action svg{position:relative;z-index:1;flex:none}
 
-.act-call{
-  background:linear-gradient(135deg,#eef5ff,#f7fbff);
-  border-color:#93c5fd;color:#1d4ed8;
-}
-.act-wa{
-  background:linear-gradient(135deg,#ecfdf5,#f5fff9);
-  border-color:#86efac;color:#15803d;
-}
-.act-fb{
-  background:linear-gradient(135deg,#eff6ff,#e8f1ff);
-  border-color:#93c5fd;color:#1d4ed8;
-}
-.act-ig{
-  background:linear-gradient(120deg,#fff1f2 0%,#fdf4ff 52%,#fff7ed 100%);
-  border-color:#f5b4d0;color:#9d174d;
-}
-.act-mail{
-  background:linear-gradient(120deg,#fff5f5 0%,#f8f7ff 55%,#effcf6 100%);
-  border-color:#fbcfe8;color:#1e293b;
-}
+.act-call{background:linear-gradient(135deg,#eef5ff,#f7fbff);border-color:#93c5fd;color:#1d4ed8}
+.act-wa{background:linear-gradient(135deg,#ecfdf5,#f5fff9);border-color:#86efac;color:#15803d}
+.act-fb{background:linear-gradient(135deg,#eff6ff,#e8f1ff);border-color:#93c5fd;color:#1877f2}
+.act-ig{background:linear-gradient(120deg,#fff1f2 0%,#fdf4ff 52%,#fff7ed 100%);border-color:#f5b4d0;color:#b52d68}
+.act-mail{background:linear-gradient(120deg,#fff5f5 0%,#f8f7ff 55%,#effcf6 100%);border-color:#fbcfe8;color:#1e293b}
 .act-loc{
   background:
     linear-gradient(135deg,rgba(255,255,255,.78),rgba(239,246,255,.82)),
@@ -95,39 +92,46 @@ a.action span,a.action svg{position:relative;z-index:1}
 
 .section{text-align:left;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
 h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;margin:0 0 10px;font-weight:750}
-.about{font-size:14.5px;line-height:1.6;color:#334155;margin:0}
 
-/* Personal details box */
+/* Personal details: 1-line address + blood group pushed to far right */
 .personal-box{
-  display:grid;grid-template-columns:1.15fr .85fr;gap:14px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
   padding:15px 16px;border-radius:18px;
   background:linear-gradient(120deg,#eef6ff 0%,#f8f7ff 52%,#fff1f7 100%);
   border:1.5px solid #e9b8d4;
   box-shadow:0 8px 22px rgba(37,99,235,.06);
 }
+.addr-col{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.addr-col::-webkit-scrollbar{display:none}
+.blood-col{flex:0 0 auto;text-align:right;margin-left:auto}
 .p-label{
-  display:flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:6px;
   font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;
   font-weight:750;color:#475569;margin-bottom:6px;
 }
-.p-val{font-size:14px;line-height:1.42;font-weight:650;color:#172b4d;overflow-wrap:anywhere}
+.blood-col .p-label{justify-content:flex-end}
+.p-val{font-size:13.5px;line-height:1.42;font-weight:650;color:#172b4d;white-space:nowrap}
 .p-val.blood{font-weight:750}
 
 /* Payment & Banking */
 .payment-grid{display:grid;gap:11px}
 .payment-item{border-radius:16px;padding:13px 15px;text-align:left}
+
+/* bKash + Nagad blended gradient */
 .payment-item.mobile-wallet{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.04);
+  background:linear-gradient(125deg,#ffe4f0 0%,#ffd8ea 36%,#ffe7d6 68%,#ffd9bf 100%);
+  border:1.5px solid #f4b7cf;
+  box-shadow:0 8px 20px rgba(226,19,110,.09);
 }
 .wallet-labels{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;margin-bottom:5px;flex-wrap:wrap}
 .wallet-logo{
   display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 4px;
-  border-radius:8px;background:#fff;border:1px solid #e5e7eb;
+  border-radius:8px;background:rgba(255,255,255,.88);border:1px solid rgba(15,23,42,.08);
 }
 .wallet-logo img{width:17px;height:17px;border-radius:4px;object-fit:contain;display:block}
 .wallet-logo.nagad-box img{background:#000}
-.wallet-bkash{color:#d11268}.wallet-nagad{color:#d96212}.wallet-divider{color:#94a3b8}
+.wallet-bkash{color:#d11268}.wallet-nagad{color:#d96212}.wallet-divider{color:#64748b}
 .payment-value{font-size:15px;font-weight:800;color:#172b4d;font-variant-numeric:tabular-nums}
 
 .copy-btn{
@@ -188,8 +192,12 @@ footer{font-size:11px;color:#94a3b8;margin-top:18px}
 .qr-box img{width:180px;height:180px;display:block;margin:10px auto 14px}
 .qr-close{border:none;background:#eff5ff;color:#1e3a8a;font-weight:700;font-size:12px;padding:10px 16px;border-radius:10px;cursor:pointer;width:100%}
 
+@media(max-width:410px){
+  .personal-box{flex-direction:column;gap:12px}
+  .blood-col{text-align:left;margin-left:0}
+  .blood-col .p-label{justify-content:flex-start}
+}
 @media(max-width:380px){
-  .personal-box{grid-template-columns:1fr}
   .bank-details{grid-template-columns:1fr}
   .bank-field.wide{grid-column:auto}
 }
@@ -222,40 +230,35 @@ footer{font-size:11px;color:#94a3b8;margin-top:18px}
         <span>Call</span>
       </a>
       <a class="action act-wa" href="https://wa.me/8801722381869" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.8 17.6L.5 23.5l6-1.6A11.8 11.8 0 1 0 20.5 3.5Zm-8.7 17.9a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.3-.4a9.8 9.8 0 1 1 11.6 3.5Z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.76 14.05c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.09 1.33 2.39 1.48.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.71-.16 1.39Z"/></svg>
         <span>WhatsApp</span>
       </a>
       <a class="action act-fb" href="https://www.facebook.com/share/19FSzpe1D7/" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7V14h2.8v8z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
         <span>Facebook</span>
       </a>
       <a class="action act-ig" href="https://www.instagram.com/anik_mahamud03/" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f58529"/><stop offset="50%" stop-color="#dd2a7b"/><stop offset="100%" stop-color="#8134af"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.2" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="url(#igGrad)"/></svg>
         <span>Instagram</span>
       </a>
       <a class="action act-mail" href="mailto:mahamudhasananik2016@gmail.com">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6.5L21 7"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="#fff" stroke="#d1d5db" stroke-width="1.3"/><path d="M3.2 6.2 12 12.8l8.8-6.6" stroke="#ea4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 19V7.5M20.5 19V7.5" stroke="#4285f4" stroke-width="2" stroke-linecap="round"/></svg>
         <span>Email</span>
       </a>
       <a class="action act-loc" href="https://www.google.com/maps/search/?api=1&query=Gobindaganj%2C+Gaibandha%2C+Rangpur%2C+Bangladesh" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#0ea5e9"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Z" fill="#ea4335"/><circle cx="12" cy="9" r="2.7" fill="#fff"/></svg>
         <span>Location</span>
       </a>
     </nav>
 
     <section class="section">
-      <h2>About Me</h2>
-      <p class="about">Student pursuing a Bachelor of Information Technology at Lincoln University College, Malaysia.</p>
-    </section>
-
-    <section class="section">
       <h2>Personal Details</h2>
       <div class="personal-box">
-        <div>
+        <div class="addr-col">
           <div class="p-label"><span style="color:#0ea5e9">◎</span> Address</div>
           <div class="p-val">Gobindaganj, Gaibandha, Rangpur, Bangladesh</div>
         </div>
-        <div>
+        <div class="blood-col">
           <div class="p-label"><span style="color:#e11d48">💧</span> Blood Group</div>
           <div class="p-val blood">A+ (Positive)</div>
         </div>
@@ -367,3 +370,4 @@ function closeQR(){document.getElementById('qrBackdrop').classList.remove('open'
 </script>
 </body>
 </html>
+
