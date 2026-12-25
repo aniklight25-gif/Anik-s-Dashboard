@@ -40,7 +40,8 @@ footer{font-size:11px;color:#9aa8bb;margin-top:20px}
 .payment-item.bank-card{display:block;background:#fff4f4;border:1px solid #f0caca;border-top:4px solid #c62836;padding:13px}
 .bank-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .bank-title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.bank-logo{width:28px;height:28px;border-radius:8px;background:#b51f2b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.bank-logo{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid #e2bcbc;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.bank-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .bank-brand{font-size:14px;font-weight:800;letter-spacing:.15px;color:#b51f2b}
 .bank-sub{font-size:9px;color:#74839a;margin:0;font-weight:600}
 .bank-field .payment-label{font-size:9px;letter-spacing:.45px;text-transform:uppercase;color:#8190a5;margin-bottom:4px}
@@ -87,7 +88,7 @@ a.action:active,.save:active,.copy-btn:active{transform:scale(.97)}
 <p class="uni">
   <span class="uni-row">
     <span class="uni-logo" aria-hidden="true">
-      <img src="luc-logo.png" alt="Lincoln University College">
+      <img src="luc-logo.png" alt="Lincoln University College" onerror="this.style.display='none'">
     </span>
     <span>Student · Lincoln University College, Malaysia</span>
   </span>
@@ -105,13 +106,14 @@ a.action:active,.save:active,.copy-btn:active{transform:scale(.97)}
 </nav>
 <section class="section"><h2>About Me</h2><p class="about">Student pursuing a Bachelor of Information Technology at Lincoln University College, Malaysia.</p></section>
 <section class="section"><h2>Address</h2><p class="detail">Gobindaganj, Gaibandha, Rangpur, Bangladesh</p></section>
+<section class="section"><h2>Blood Group</h2><p class="detail">A+ (Positive)</p></section>
 
 <section class="section">
 <h2>Payment & Banking</h2>
 <div class="payment-grid">
-<div class="payment-item mobile-wallet"><div><div class="wallet-labels"><span class="wallet-logo wallet-bkash"><img src="bkash-logo.png" alt="bKash">bKash</span><span class="wallet-divider">/</span><span class="wallet-logo nagad-box wallet-nagad"><img src="nagad-logo.png" alt="Nagad">Nagad</span></div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button></div>
+<div class="payment-item mobile-wallet"><div><div class="wallet-labels"><span class="wallet-logo wallet-bkash"><img src="bkash-logo.png" alt="bKash" onerror="this.style.display='none'">bKash</span><span class="wallet-divider">/</span><span class="wallet-logo nagad-box wallet-nagad"><img src="nagad-logo.png" alt="Nagad" onerror="this.style.display='none'">Nagad</span></div><div class="payment-value">01989683236</div></div><button class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button></div>
 <div class="payment-item bank-card">
-  <div class="bank-head"><div class="bank-title-line"><span class="bank-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10h18M5 10v7m4-7v7m6-7v7m4-7v7M2 20h20M12 3l10 5H2l10-5Z"/></svg></span><div class="bank-brand">THE CITY BANK</div><div class="bank-sub">Gobindaganj Branch</div></div><div class="bank-chip" aria-hidden="true"></div></div>
+  <div class="bank-head"><div class="bank-title-line"><span class="bank-logo" aria-hidden="true"><img src="citybank-logo.png" alt="The City Bank" onerror="this.style.display='none'"></span><div class="bank-brand">THE CITY BANK</div><div class="bank-sub">Gobindaganj Branch</div></div><div class="bank-chip" aria-hidden="true"></div></div>
   <div class="bank-details">
     <div class="bank-field wide"><div class="payment-label">Account Holder</div><div class="payment-value">MD MAHAMUD HASAN ANIK</div><button class="copy-btn" onclick="copyText('MD MAHAMUD HASAN ANIK',this)">Copy name</button></div>
     <div class="bank-field"><div class="payment-label">Account Number</div><div class="payment-value">2305143892001</div><button class="copy-btn" onclick="copyText('2305143892001',this)">Copy</button></div>
@@ -158,7 +160,7 @@ copyText=async function(value,button){
 };
 function downloadInlineVCard(e){
   e.preventDefault();
-  const vcf=['BEGIN:VCARD','VERSION:3.0','N:Anik;Md Mahamud Hasan;;;','FN:Md Mahamud Hasan Anik','ORG:Lincoln University College, Malaysia','TITLE:Bachelor of Information Technology','TEL;TYPE=CELL:+8801989683236','EMAIL:mahamudhasananik2016@gmail.com','ADR;TYPE=HOME:;;Gobindaganj;Gaibandha;Rangpur;;Bangladesh','END:VCARD'].join('\n');
+  const vcf=['BEGIN:VCARD','VERSION:3.0','N:Anik;Md Mahamud Hasan;;;','FN:Md Mahamud Hasan Anik','ORG:Lincoln University College, Malaysia','TITLE:Bachelor of Information Technology','TEL;TYPE=CELL:+8801989683236','EMAIL:mahamudhasananik2016@gmail.com','ADR;TYPE=HOME:;;Gobindaganj;Gaibandha;Rangpur;;Bangladesh','NOTE:Blood Group A+ (Bachelor of Information Technology)','END:VCARD'].join('\n');
   const blob=new Blob([vcf],{type:'text/vcard;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='contact.vcf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
