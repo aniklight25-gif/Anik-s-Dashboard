@@ -77,8 +77,13 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 /* Swipeable mobile banking */
 .wallet-slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:17px;overscroll-behavior-x:contain}
 .wallet-slider::-webkit-scrollbar{display:none}
-.wallet-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;border-radius:17px;padding:16px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:100px}
+.wallet-slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:17px;padding:15px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:118px}
+.wallet-main-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet-swipe-bar{display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px dashed rgba(15,23,42,.16);font-size:10.5px;font-weight:800}
+.wallet-swipe-btn{border:none;background:rgba(255,255,255,.72);color:inherit;font:inherit;font-weight:800;cursor:pointer;padding:3px 9px;border-radius:999px;transition:background .15s ease,transform .15s ease}
+.wallet-swipe-btn:hover{background:#fff;transform:translateY(-1px)}
 .mobile-wallet{background:linear-gradient(125deg,#ffe4f0 0%,#ffd8ea 36%,#ffe7d6 100%);border:1.5px solid #f4b7cf;box-shadow:0 8px 20px rgba(226,19,110,.09)}
+.mobile-wallet .wallet-swipe-bar{border-top-color:rgba(209,18,104,.24);color:#9d174d}
 .wallet-labels{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;margin-bottom:8px;flex-wrap:wrap}
 .wallet-logo{display:inline-flex;align-items:center;gap:5px;padding:3px 8px 3px 4px;border-radius:8px;background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.08)}
 .wallet-logo img{width:23px;height:20px;object-fit:contain;display:block}
@@ -95,6 +100,7 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 .copy-btn.is-copied{background:#16a34a!important;border-color:#15803d!important;color:#fff!important;transform:scale(1.04);box-shadow:0 6px 16px rgba(22,163,74,.32)}
 
 .rocket-wallet{background:linear-gradient(125deg,#f3e8ff 0%,#e9d5ff 48%,#ddd6fe 100%);border:1.5px solid #c4b5fd;box-shadow:0 8px 20px rgba(124,58,237,.12)}
+.rocket-wallet .wallet-swipe-bar{border-top-color:rgba(107,33,168,.24);color:#6b21a8}
 .rocket-heading{display:flex;align-items:center;gap:9px;margin-bottom:5px}
 .rocket-logo{width:76px;height:37px;display:flex;align-items:center;justify-content:flex-start;flex:none;background:rgba(255,255,255,.8);border-radius:8px;padding:3px 5px}
 .rocket-logo img{width:100%;height:100%;object-fit:contain;display:block}
@@ -102,7 +108,6 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 .rocket-subtitle{font-size:9px;color:#7c3aed;margin-bottom:8px;font-weight:650}
 .rocket-wallet .payment-value{color:#581c87}
 .rocket-wallet .copy-btn{border-color:#c4b5fd;color:#6b21a8}
-.slider-hint{display:flex;justify-content:space-between;padding:8px 5px 0;color:#94a3b8;font-size:10px;font-weight:650}
 
 .payment-grid{display:grid;gap:11px}
 
@@ -284,42 +289,53 @@ h1{font-size:23px}
 <h2>Payment &amp; Banking</h2>
 <div class="payment-grid">
 
-<div class="wallet-slider" aria-label="Swipe to view mobile banking options">
+<div class="wallet-slider" id="walletSlider" aria-label="Swipe to view mobile banking options">
 
 <div class="wallet-slide mobile-wallet">
-<div>
-<div class="wallet-labels">
-<span class="wallet-logo wallet-bkash">
-  <img src="bkash-logo.png" alt="bKash" onerror="handleWalletLogoFallback(this,'bKash')">
-  <span>bKash</span>
-</span>
-<span class="wallet-divider">/</span>
-<span class="wallet-logo wallet-nagad">
-  <img src="nagad-logo.png" alt="Nagad" onerror="handleWalletLogoFallback(this,'Nagad')">
-  <span>Nagad</span>
-</span>
+<div class="wallet-main-row">
+  <div>
+    <div class="wallet-labels">
+      <span class="wallet-logo wallet-bkash">
+        <img src="bkash-logo.png" alt="bKash" onerror="handleWalletLogoFallback(this,'bKash')">
+        <span>bKash</span>
+      </span>
+      <span class="wallet-divider">/</span>
+      <span class="wallet-logo wallet-nagad">
+        <img src="nagad-logo.png" alt="Nagad" onerror="handleWalletLogoFallback(this,'Nagad')">
+        <span>Nagad</span>
+      </span>
+    </div>
+    <div class="payment-value">01989683236</div>
+  </div>
+  <button type="button" class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button>
 </div>
-<div class="payment-value">01989683236</div>
+<div class="wallet-swipe-bar">
+  <span>bKash / Nagad</span>
+  <button type="button" class="wallet-swipe-btn" onclick="scrollWalletSlider('rocket')">Swipe for Rocket →</button>
 </div>
-<button type="button" class="copy-btn" onclick="copyText('01989683236',this)">Copy number</button>
 </div>
 
 <div class="wallet-slide rocket-wallet">
-<div>
-<div class="rocket-heading">
-<span class="rocket-logo">
-  <img src="rocket-logo.png" alt="Rocket" onerror="handleWalletLogoFallback(this,'Rocket')">
-</span>
-<span class="rocket-name">ROCKET</span>
+<div class="wallet-main-row">
+  <div>
+    <div class="rocket-heading">
+      <span class="rocket-logo">
+        <img src="rocket-logo.png" alt="Rocket" onerror="handleWalletLogoFallback(this,'Rocket')">
+      </span>
+      <span class="rocket-name">ROCKET</span>
+    </div>
+    <div class="rocket-subtitle">Dutch-Bangla Bank Mobile Banking</div>
+    <div class="payment-value">017223818694</div>
+  </div>
+  <button type="button" class="copy-btn" onclick="copyText('017223818694',this)">Copy number</button>
 </div>
-<div class="rocket-subtitle">Dutch-Bangla Bank Mobile Banking</div>
-<div class="payment-value">017223818694</div>
+<div class="wallet-swipe-bar">
+  <button type="button" class="wallet-swipe-btn" onclick="scrollWalletSlider('mobile')">← Swipe for bKash / Nagad</button>
+  <span>Rocket</span>
 </div>
-<button type="button" class="copy-btn" onclick="copyText('017223818694',this)">Copy number</button>
 </div>
 
 </div>
-<div class="slider-hint"><span>← bKash / Nagad</span><span>Swipe for Rocket →</span></div>
 
 <!-- Bank Account Slider -->
 <div class="bank-slider" id="bankSlider" aria-label="Swipe between City Bank and Prime Bank cards">
@@ -371,7 +387,7 @@ h1{font-size:23px}
       <div class="bank-head">
         <div class="bank-title-line">
           <span class="bank-logo">
-            <img src="primebank-logo.png" alt="Prime Bank PLC" onerror="handleBankLogoFallback(this,'PRIME BANK')">
+            <img src="primebank-logo.jpeg" alt="Prime Bank PLC" onerror="handleBankLogoFallback(this,'PRIME BANK')">
           </span>
           <div class="bank-brand">PRIME BANK PLC</div>
           <div class="bank-sub">Dhaka Head Office</div>
@@ -597,6 +613,17 @@ async function copyText(value, button){
     }, 1500);
   }else{
     showToast('Copy failed — please select manually');
+  }
+}
+
+/* Wallet Slider Navigation */
+function scrollWalletSlider(target){
+  const slider = document.getElementById('walletSlider');
+  if(!slider) return;
+  if(target === 'rocket'){
+    slider.scrollTo({ left: slider.scrollWidth, behavior: 'smooth' });
+  }else{
+    slider.scrollTo({ left: 0, behavior: 'smooth' });
   }
 }
 
