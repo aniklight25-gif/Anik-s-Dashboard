@@ -11,7 +11,7 @@
 (function(){
   var t=null;
   try{t=localStorage.getItem('cardTheme');}catch(e){}
-  if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  if(t!=='dark')t='light';
   document.documentElement.setAttribute('data-theme',t);
 })();
 </script>
@@ -278,17 +278,75 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 *{animation-duration:.01ms!important;animation-iteration-count:1!important}
 .love-dove-btn.holding .hold-progress{animation-duration:3s!important}
 }
+
+/* Hint under Cambridge */
+.english-wrap{flex-direction:column;gap:5px}
+.dbl-hint{font-size:8.5px;max-width:none;text-align:center;letter-spacing:.4px;animation:hintBlink 1.6s ease-in-out infinite}
+@keyframes hintBlink{50%{opacity:.45}}
+
+/* Flashy loader */
+.loader-screen,[data-theme=dark] .loader-screen{background:radial-gradient(circle at 50% 45%,#27306b,#0b1026 55%,#05070f);overflow:hidden;gap:22px;transition:opacity .35s,visibility .35s,transform .35s}
+.loader-core{position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center;z-index:2}
+.loader-shield-wrap{position:relative;z-index:2;width:96px;height:96px;border-radius:50%;padding:14px;animation:shieldPulse .7s infinite;box-shadow:0 0 34px #60a5facc}
+.glow-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#38bdf8,#a855f7,#ec4899,#f59e0b,#38bdf8);filter:blur(2px);animation:spin .7s linear infinite;box-shadow:0 0 40px #a855f799}
+.ripple{position:absolute;inset:0;border-radius:50%;border:2px solid #93c5fd;animation:ripple 1s ease-out infinite}
+.ripple.two{animation-delay:.5s;border-color:#f9a8d4}
+.loader-bar{z-index:2;width:190px;height:7px;border-radius:9px;background:#ffffff1f;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899,#fbbf24);box-shadow:0 0 14px #ec4899}
+.loader-label,[data-theme=dark] .loader-label{z-index:2;color:#e0e7ff;font-size:15px;font-variant-numeric:tabular-nums}
+.spark{position:absolute;border-radius:50%;animation:twinkle .9s ease-in-out infinite}
+.boom{position:absolute;left:50%;top:45%;width:9px;height:9px;border-radius:50%;z-index:4;animation:boom .55s cubic-bezier(.1,.7,.3,1) forwards}
+.blast-flash{position:absolute;left:50%;top:45%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#fff 35%,#fde68a 55%,transparent 72%);opacity:0;z-index:3;pointer-events:none}
+.loader-screen.blast .blast-flash{animation:flash .5s ease-out forwards}
+.loader-screen.blast .loader-core{animation:burst .35s ease-in forwards}
+.loader-screen.blast .loader-bar,.loader-screen.blast .loader-label{opacity:0}
+.loader-screen.hide{transform:scale(1.15)}
+main.revealed{animation:cardBlast .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.4) translateY(-12px)}}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@keyframes flash{30%{opacity:1;transform:scale(9)}100%{opacity:0;transform:scale(30)}}
+@keyframes burst{40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}
+@keyframes cardBlast{from{transform:scale(.6);filter:brightness(1.8)}}
+
+/* Love message */
+.love-message-box,[data-theme=dark] .love-message-box{background:radial-gradient(circle at 50% 30%,#831843,#4a0d3a 55%,#1e0a2e);border:2px solid #f472b6;animation:boxGlow 1.8s ease-in-out infinite;min-height:380px}
+.love-message-box>*:not(.love-fx){position:relative;z-index:2}
+.love-message-box .modal-title{color:#fce7f3}
+.love-message-box .modal-x,.love-message-box .modal-close-btn{background:#ffffff1f;color:#fff}
+.love-big-heart{font-size:66px;line-height:1.3;animation:beat 1s ease-in-out infinite}
+.love-big-heart span{display:inline-block;font-size:34px;margin-left:-8px;animation:fly 1.6s ease-in-out infinite}
+.love-message,[data-theme=dark] .love-message{color:#fff;font-size:clamp(20px,6vw,27px);min-height:4.2em;padding:12px 4px;animation:none;text-shadow:0 0 8px #f472b6,0 0 22px #ec4899}
+.caret{display:inline-block;width:3px;height:1em;margin-left:3px;vertical-align:-.12em;background:#f9a8d4;animation:caret .7s steps(1) infinite}
+.love-subtitle,[data-theme=dark] .love-subtitle{color:#fbcfe8;opacity:0;animation:none;transition:opacity .5s}
+.love-message-box.done .love-subtitle{opacity:1}
+.love-fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.float{position:absolute;bottom:-30px;animation:floatUp linear infinite}
+.pop{position:absolute;left:50%;top:48%;font-size:22px;animation:boom 1.1s ease-out forwards}
+@keyframes boxGlow{50%{box-shadow:0 0 44px #ec4899cc}}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
+@keyframes fly{50%{transform:translate(8px,-14px) rotate(-12deg)}}
+@keyframes caret{50%{opacity:0}}
+@keyframes floatUp{to{transform:translateY(-520px) rotate(40deg);opacity:0}}
 </style>
 </head>
 
 <body>
 
 <div class="loader-screen" id="loaderScreen" aria-hidden="true">
-  <div class="loader-shield-wrap">
-    <img src="cambridge-shield.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'shieldLoader')">
-    <div class="loader-fallback" id="shieldLoaderFallback" style="display:none">C</div>
+  <div class="loader-fx" id="loaderFx"></div>
+  <div class="loader-core">
+    <span class="ripple"></span><span class="ripple two"></span>
+    <span class="glow-ring"></span>
+    <div class="loader-shield-wrap">
+      <img src="cambridge-ok.png" alt="" onerror="handleImageFallback(this,'shieldLoader')">
+      <div class="loader-fallback" id="shieldLoaderFallback" style="display:none">C</div>
+    </div>
   </div>
-  <div class="loader-label">Loading Contact Card...</div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+  <div class="loader-label"><span id="loaderPct">0</span>%</div>
+  <div class="blast-flash"></div>
 </div>
 
 <main id="mainContent">
@@ -315,7 +373,7 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 <div class="english-wrap">
 <button type="button" class="english-badge" onclick="handleCertClick(event)" aria-label="Double click to view Cambridge English certificate">
 <span class="cambridge-mark" id="cambridgeMark">
-  <img src="cambridge-shield.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'cambridge')">
+  <img src="cambridge-ok.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'cambridge')">
   <span id="cambridgeFallback" style="display:none">C</span>
 </span>
 <span class="english-copy">
@@ -324,7 +382,7 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 </span>
 <span class="english-score">161</span>
 </button>
-<span class="dbl-hint">👈 Double Click To Show</span>
+<span class="dbl-hint">Double Click To Show</span>
 </div>
 
 <div class="pill-row">
@@ -507,7 +565,6 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 <!-- Dove: tap 6 times for the photo, hold 3 seconds for the message -->
 <button type="button" class="love-dove-btn" id="loveDoveBtn" aria-label="Tap six times, or press and hold for three seconds">
 🕊️
-<span class="easter-counter" id="easterCounter"></span>
 <span class="hold-progress"></span>
 </button>
 </footer>
@@ -551,7 +608,7 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 <button type="button" class="modal-x" onclick="closeSecretModal()">✕</button>
 </div>
 <div class="cert-stage">
-<img class="cert-img" id="secretImage" src="secret-anik.jpg" alt="Secret Photo" onclick="toggleCertZoom(this)" onerror="handleModalImageError(this,'secretFallback')">
+<img class="cert-img" id="secretImage" src="secret-anik.jpg" alt="Secret Photo" onclick="toggleCertZoom(this)" onerror="trySecretImage(this)">
 <div class="modal-fallback" id="secretFallback" style="display:none">Upload <strong>secret-anik.jpg</strong> to display your secret photo.</div>
 </div>
 <div class="cert-hint">Tap photo to zoom in / out</div>
@@ -566,11 +623,10 @@ body,.card{transition:background-color .35s,color .35s,border-color .35s}
 <div class="modal-title">A little secret 💗</div>
 <button type="button" class="modal-x" onclick="closeLoveModal()">✕</button>
 </div>
-<div class="love-message">I LOVE YOU GHUGHU 😌💞</div>
+<div class="love-fx" id="loveFx" aria-hidden="true"></div>
+<div class="love-big-heart" aria-hidden="true">💖<span>🕊️</span></div>
+<div class="love-message" aria-label="I love my dove and everything for her"><span id="loveType" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></div>
 <div class="love-subtitle">You found my little secret! 🥹</div>
-<span class="love-heart one">💗</span>
-<span class="love-heart two">💕</span>
-<span class="love-heart three">💖</span>
 <button type="button" class="modal-close-btn" onclick="closeLoveModal()">Close</button>
 </div>
 </div>
@@ -604,15 +660,43 @@ function handleModalImageError(img,fallbackId){
   if(fb)fb.style.display='block';
 }
 
-/* Loader */
-function revealSite(){
+/* Loader: about 0.9s of progress, then the blast */
+const colors=['#38bdf8','#a855f7','#ec4899','#fbbf24','#ffffff','#34d399'];
+function addBits(box,cls,count,style){
+  for(let i=0;i<count;i++){
+    const el=document.createElement('i');
+    el.className=cls;style(el,i);box.appendChild(el);
+  }
+}
+(function runLoader(){
   const loader=document.getElementById('loaderScreen');
   const main=document.getElementById('mainContent');
-  if(loader)loader.classList.add('hide');
-  if(main)main.classList.add('revealed');
-}
-window.addEventListener('load',()=>setTimeout(revealSite,550));
-setTimeout(revealSite,2200);
+  const fx=document.getElementById('loaderFx');
+  addBits(fx,'spark',34,(el,i)=>{
+    const size=2+Math.random()*4;
+    el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;background:${colors[i%6]};box-shadow:0 0 8px ${colors[i%6]};animation-delay:${Math.random()}s`;
+  });
+  let finished=false;
+  function finish(){
+    if(finished)return;
+    finished=true;
+    loader.classList.add('blast');
+    addBits(loader,'boom',44,(el,i)=>{
+      const angle=Math.PI*2*i/44,dist=110+Math.random()*220;
+      el.style.background=colors[i%6];
+      el.style.setProperty('--x',Math.cos(angle)*dist+'px');
+      el.style.setProperty('--y',Math.sin(angle)*dist+'px');
+    });
+    setTimeout(()=>{loader.classList.add('hide');main.classList.add('revealed');},300);
+  }
+  const start=Date.now();
+  const timer=setInterval(()=>{
+    const pct=Math.min(100,Math.round((Date.now()-start)/9));
+    document.getElementById('loaderPct').textContent=pct;
+    document.getElementById('loaderBar').style.width=pct+'%';
+    if(pct===100){clearInterval(timer);finish();}
+  },30);
+})();
 
 /* Toast */
 function showToast(message){
@@ -753,18 +837,24 @@ function toggleCertZoom(img){img.classList.toggle('zoomed');}
 /* Secret photo: 6 taps on the dove */
 function handleDoveClick(){
   if(loveTriggered){loveTriggered=false;return;}
-  const counter=document.getElementById('easterCounter');
   dove.classList.remove('tapped');void dove.offsetWidth;dove.classList.add('tapped');
   doveClicks++;
-  counter.textContent=doveClicks+'/6';
   clearTimeout(doveResetTimer);
   if(doveClicks>=6){
-    doveClicks=0;counter.textContent='';
+    doveClicks=0;
     openSecretModal();
     return;
   }
-  doveResetTimer=setTimeout(()=>{doveClicks=0;counter.textContent='';},3000);
+  doveResetTimer=setTimeout(()=>{doveClicks=0;},3000);
 }
+/* Try common spellings of the file name before showing the message */
+const secretNames=['secret-anik.jpeg','secret-anik.png','secret-anik.webp','secret-anik.JPG','secret-anik.JPEG','secret-anik.PNG','Secret-anik.jpg','Secret-Anik.jpg','secret-anik.jpg.jpg'];
+function trySecretImage(img){
+  if(secretNames.length){img.src=secretNames.shift();return;}
+  handleModalImageError(img,'secretFallback');
+}
+const secretImg=document.getElementById('secretImage');
+if(secretImg.complete&&!secretImg.naturalWidth)trySecretImage(secretImg);
 function openSecretModal(){
   document.getElementById('secretImage').classList.remove('zoomed');
   document.getElementById('secretBackdrop').classList.add('open');
@@ -787,7 +877,6 @@ function startLoveHold(event){
     loveTriggered=true;
     doveClicks=0;
     clearTimeout(doveResetTimer);
-    document.getElementById('easterCounter').textContent='';
     dove.classList.remove('holding');
     openLoveModal();
   },3000);
@@ -806,10 +895,36 @@ dove.addEventListener('pointercancel',cancelLoveHold);
 dove.addEventListener('pointerleave',cancelLoveHold);
 dove.addEventListener('contextmenu',event=>event.preventDefault());
 
+const loveText='I LOVE MY DOVE & EVERYTHING FOR HER';
+let typeTimer;
 function openLoveModal(){
+  const box=document.querySelector('.love-message-box');
+  const out=document.getElementById('loveType');
+  const fx=document.getElementById('loveFx');
+  const icons=['💗','💕','💖','✨','🕊️','🌸'];
+  clearInterval(typeTimer);
+  out.textContent='';fx.innerHTML='';box.classList.remove('done');
+  addBits(fx,'float',18,(el,i)=>{
+    el.textContent=icons[i%6];
+    el.style.cssText=`left:${Math.random()*92}%;font-size:${12+Math.random()*16}px;animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*2}s`;
+  });
   document.getElementById('loveBackdrop').classList.add('open');
+  let n=0;
+  typeTimer=setInterval(()=>{
+    out.textContent=loveText.slice(0,++n);
+    if(n<loveText.length)return;
+    clearInterval(typeTimer);
+    box.classList.add('done');
+    addBits(fx,'pop',24,(el,i)=>{
+      const angle=Math.PI*2*i/24,dist=110+Math.random()*90;
+      el.textContent=icons[i%4];
+      el.style.setProperty('--x',Math.cos(angle)*dist+'px');
+      el.style.setProperty('--y',Math.sin(angle)*dist+'px');
+    });
+  },65);
 }
 function closeLoveModal(){
+  clearInterval(typeTimer);
   document.getElementById('loveBackdrop').classList.remove('open');
 }
 
