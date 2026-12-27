@@ -7,6 +7,14 @@
 <meta name="description" content="Contact and payment details of Md Mahamud Hasan Anik.">
 <title>Md Mahamud Hasan Anik | Contact Card</title>
 
+<script>
+(function(){
+  var t=null;
+  try{t=localStorage.getItem('cardTheme');}catch(e){}
+  if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
 <style>
 :root{--ink:#172b4d;--muted:#64748b;--blue:#2563eb;--line:#e5ecf6}
 *{box-sizing:border-box}
@@ -134,8 +142,8 @@ h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7c8ca3;ma
 footer{font-size:11px;color:#94a3b8;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 
 /* Separate Easter Egg controls */
-.easter-bird-btn,.love-dove-btn{border:1px solid #e2e8f0;background:#ffffffc7;border-radius:999px;padding:4px 9px;font-size:16px;line-height:1.3;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:#475569;transition:transform .16s,background .16s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.easter-bird-btn:hover,.love-dove-btn:hover{transform:scale(1.08);background:#eff6ff}
+.love-dove-btn{border:1px solid #e2e8f0;background:#ffffffc7;border-radius:999px;padding:4px 9px;font-size:16px;line-height:1.3;cursor:pointer;display:inline-flex;align-items:center;gap:4px;color:#475569;transition:transform .16s,background .16s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.love-dove-btn:hover{transform:scale(1.08);background:#eff6ff}
 .easter-counter{font-size:10px;color:#2563eb;font-weight:800}
 .love-dove-btn{position:relative;touch-action:none}
 .love-dove-btn.holding{background:#fce7f3;border-color:#f9a8d4;transform:scale(1.12)}
@@ -189,6 +197,87 @@ footer{font-size:11px;color:#94a3b8;margin-top:18px;display:flex;align-items:cen
 .bank-field.wide{grid-column:auto}
 h1{font-size:23px}
 }
+
+/* Theme switch */
+.card{position:relative}
+.theme-switch{position:absolute;top:14px;right:14px;width:58px;height:30px;border-radius:999px;border:1px solid #cbd5e1;background:linear-gradient(120deg,#bae6fd,#e0f2fe);cursor:pointer;padding:0;transition:background .35s,border-color .35s}
+.theme-knob{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 3px 8px #0f172a33;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .35s}
+[data-theme=dark] .theme-switch{background:linear-gradient(120deg,#1e1b4b,#312e81);border-color:#4f46e5}
+[data-theme=dark] .theme-knob{transform:translateX(28px) rotate(360deg);background:#0f172a}
+
+/* Certificate hint */
+.english-wrap{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+.english-wrap .english-badge{margin-top:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dbl-hint{font-size:10px;font-weight:750;color:var(--blue);max-width:74px;line-height:1.35;text-align:left;animation:hintNudge 1.6s ease-in-out infinite}
+@keyframes hintNudge{50%{transform:translateX(-4px);opacity:.65}}
+
+/* Prime Bank colours (change these two to adjust the theme) */
+:root{--prime:#0b4ea2;--prime-dark:#08356f}
+.bank-card.prime-card{background:linear-gradient(155deg,#f2f7ff,#e0edff 60%,#c9defc);border-color:#a9c8f5;border-top-color:var(--prime);box-shadow:0 12px 26px #0b4ea226}
+.prime-card .bank-logo{border-color:#a9c8f5}
+.prime-card .bank-logo-fallback,.prime-card .bank-brand{color:var(--prime)}
+.prime-card .bank-chip{background:linear-gradient(135deg,var(--prime) 0 52%,var(--prime-dark) 53% 100%)}
+.prime-card .bank-val{color:var(--prime-dark)}
+.prime-card .copy-btn{border-color:#8fb6ee;color:var(--prime)}
+.prime-card .bank-swipe-footer{border-top-color:#0b4ea247;color:var(--prime)}
+
+/* Entrance and small effects */
+main.revealed .card>*:not(.theme-switch){animation:riseIn .55s ease backwards}
+main.revealed .card>:nth-child(n+5){animation-delay:.08s}
+main.revealed .card>:nth-child(n+9){animation-delay:.18s}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+.avatar{animation-name:riseIn}
+.avatar:hover{transform:scale(1.06);transition:transform .25s}
+.love-dove-btn{font-size:20px;padding:6px 12px;touch-action:none}
+.love-dove-btn.tapped{animation:doveFlap .35s ease}
+@keyframes doveFlap{40%{transform:translateY(-6px) rotate(-14deg) scale(1.18)}70%{transform:rotate(10deg)}}
+.modal-backdrop{display:flex;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility .28s}
+.modal-backdrop.open{visibility:visible;pointer-events:auto}
+.love-message-box .love-message{animation-play-state:paused}
+.open .love-message-box .love-message{animation-play-state:running}
+
+/* Dark mode */
+[data-theme=dark]{color-scheme:dark;--ink:#e6edf8;--muted:#9aa9c0;--blue:#7aa7ff;--line:#263450}
+[data-theme=dark] body,[data-theme=dark] .loader-screen{background:linear-gradient(155deg,#070c18,#0c1426 52%,#0a1120)}
+body,.card{transition:background-color .35s,color .35s,border-color .35s}
+[data-theme=dark] .loader-label{color:#bfdbfe}
+[data-theme=dark] .card{background:#111a2d;border-color:#22304b;box-shadow:0 18px 50px #00000080}
+[data-theme=dark] .avatar{border-color:#22304b}
+[data-theme=dark] .uni,[data-theme=dark] .p-label{color:#9aa9c0}
+[data-theme=dark] .english-badge{background:linear-gradient(120deg,#172544,#221d45);border-color:#334a75}
+[data-theme=dark] .english-copy strong,[data-theme=dark] .p-val{color:#e6edf8}
+[data-theme=dark] .english-copy small{color:#9aa9c0}
+[data-theme=dark] .p-val.blood{color:#fca5a5}
+[data-theme=dark] .tool-btn,[data-theme=dark] .love-dove-btn{background:#1a263d;border-color:#31415f;color:#e6edf8}
+[data-theme=dark] .love-dove-btn.holding{background:#4a1d3a;border-color:#f472b6}
+[data-theme=dark] a.action{background:#17223a;color:#e6edf8!important}
+[data-theme=dark] .personal-box{background:linear-gradient(120deg,#14213a,#1d1a38 52%,#2c1830);border-color:#5b3554}
+[data-theme=dark] .mobile-wallet{background:linear-gradient(125deg,#3b1630,#3d1a2a 45%,#3a2418);border-color:#7a2f55}
+[data-theme=dark] .rocket-wallet{background:linear-gradient(125deg,#261645,#2f1b55);border-color:#5b3a94}
+[data-theme=dark] .payment-value,[data-theme=dark] .rocket-wallet .payment-value{color:#f8fafc}
+[data-theme=dark] .wallet-swipe-bar{color:#f9c6dd!important}
+[data-theme=dark] .rocket-wallet .wallet-swipe-bar,[data-theme=dark] .rocket-subtitle{color:#d8c4ff!important}
+[data-theme=dark] .wallet-swipe-btn{background:#ffffff1a}
+[data-theme=dark] .copy-btn{background:#1a263d;border-color:#3b4d70;color:#e6edf8}
+[data-theme=dark] .bank-card{background:linear-gradient(155deg,#2a141c,#331721);border-color:#6b2838;border-top-color:#e0445f}
+[data-theme=dark] .bank-card.prime-card{background:linear-gradient(155deg,#0f1f3d,#122a55);border-color:#2b4f8f;border-top-color:#3b82f6}
+[data-theme=dark] .bank-label,[data-theme=dark] .bank-sub{color:#a8b5ca}
+[data-theme=dark] .bank-val{color:#ffe4e8}
+[data-theme=dark] .prime-card .bank-val{color:#e0ecff}
+[data-theme=dark] .bank-brand,[data-theme=dark] .bank-swipe-footer{color:#ff8fa3}
+[data-theme=dark] .prime-card .bank-brand,[data-theme=dark] .prime-card .bank-swipe-footer,[data-theme=dark] .prime-card .copy-btn{color:#93c5fd}
+[data-theme=dark] .modal-box{background:#131d33}
+[data-theme=dark] .love-message-box{background:linear-gradient(135deg,#3b1630,#2a1531)}
+[data-theme=dark] .love-message{color:#f472b6}
+[data-theme=dark] .love-subtitle{color:#f9a8d4}
+[data-theme=dark] .modal-x,[data-theme=dark] .modal-close-btn{background:#22314f;color:#dbeafe}
+[data-theme=dark] .cert-stage{background:#0b1222;border-color:#263450}
+.qr-box img{background:#fff;padding:8px;border-radius:10px}
+
+@media(prefers-reduced-motion:reduce){
+*{animation-duration:.01ms!important;animation-iteration-count:1!important}
+.love-dove-btn.holding .hold-progress{animation-duration:3s!important}
+}
 </style>
 </head>
 
@@ -204,6 +293,8 @@ h1{font-size:23px}
 
 <main id="mainContent">
 <article class="card">
+
+<button type="button" class="theme-switch" id="themeSwitch" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="Dark mode"><span class="theme-knob" id="themeKnob">☀️</span></button>
 
 <img class="avatar" id="profileAvatar" src="profile.webp" alt="Profile photo of Md Mahamud Hasan Anik" onerror="handleImageFallback(this,'avatar')">
 <div class="avatar-fallback" id="avatarFallback" style="display:none">MA</div>
@@ -221,7 +312,8 @@ h1{font-size:23px}
 <span class="program-line">Bachelor of Information Technology</span>
 </p>
 
-<button type="button" class="english-badge" onclick="openCertModal()" aria-label="View Cambridge English certificate">
+<div class="english-wrap">
+<button type="button" class="english-badge" onclick="handleCertClick(event)" aria-label="Double click to view Cambridge English certificate">
 <span class="cambridge-mark" id="cambridgeMark">
   <img src="cambridge-shield.png" alt="University of Cambridge Shield" onerror="handleImageFallback(this,'cambridge')">
   <span id="cambridgeFallback" style="display:none">C</span>
@@ -232,6 +324,8 @@ h1{font-size:23px}
 </span>
 <span class="english-score">161</span>
 </button>
+<span class="dbl-hint">👈 Double Click To Show</span>
+</div>
 
 <div class="pill-row">
 <button type="button" class="tool-btn" onclick="openQR()">QR Code</button>
@@ -336,7 +430,7 @@ h1{font-size:23px}
 <div class="bank-title-line">
 <span class="bank-logo"><img src="citybank-logo.png" alt="The City Bank" onerror="handleBankLogoFallback(this,'CITY BANK')"></span>
 <div class="bank-brand">THE CITY BANK</div>
-<div class="bank-sub">Gobindaganj Branch</div>
+<div class="bank-sub">Gobindaganj Branch, Gaibandha</div>
 </div>
 <div class="bank-chip"></div>
 </div>
@@ -372,6 +466,7 @@ h1{font-size:23px}
 <div class="bank-title-line">
 <span class="bank-logo"><img src="primebank-logo.jpeg" alt="Prime Bank PLC" onerror="handleBankLogoFallback(this,'PRIME BANK')"></span>
 <div class="bank-brand">PRIME BANK PLC</div>
+<div class="bank-sub">Head Office, Dhaka South</div>
 </div>
 <div class="bank-chip"></div>
 </div>
@@ -409,15 +504,10 @@ h1{font-size:23px}
 <footer>
 <span>Tap · Connect · Save</span>
 
-<!-- Five-click secret photo trigger -->
-<button type="button" class="easter-bird-btn" id="easterBirdBtn" onclick="handleBirdClick()" aria-label="Secret photo: tap five times">
-<span>🐦</span>
-<span class="easter-counter" id="easterCounter"></span>
-</button>
-
-<!-- Separate 3-second love message trigger -->
-<button type="button" class="love-dove-btn" id="loveDoveBtn" aria-label="Press and hold for three seconds">
+<!-- Dove: tap 6 times for the photo, hold 3 seconds for the message -->
+<button type="button" class="love-dove-btn" id="loveDoveBtn" aria-label="Tap six times, or press and hold for three seconds">
 🕊️
+<span class="easter-counter" id="easterCounter"></span>
 <span class="hold-progress"></span>
 </button>
 </footer>
@@ -457,12 +547,12 @@ h1{font-size:23px}
 <div class="modal-backdrop" id="secretBackdrop" onclick="if(event.target===this)closeSecretModal()">
 <div class="modal-box wide-modal">
 <div class="modal-top">
-<div class="modal-title">🐦 Secret Memory Unlocked</div>
+<div class="modal-title">🕊️ Secret Memory Unlocked</div>
 <button type="button" class="modal-x" onclick="closeSecretModal()">✕</button>
 </div>
 <div class="cert-stage">
-<img class="cert-img" id="secretImage" src="secret-photo.jpg" alt="Secret Photo" onclick="toggleCertZoom(this)" onerror="handleModalImageError(this,'secretFallback')">
-<div class="modal-fallback" id="secretFallback" style="display:none">Upload <strong>secret-photo.jpg</strong> to display your secret photo.</div>
+<img class="cert-img" id="secretImage" src="secret-anik.jpg" alt="Secret Photo" onclick="toggleCertZoom(this)" onerror="handleModalImageError(this,'secretFallback')">
+<div class="modal-fallback" id="secretFallback" style="display:none">Upload <strong>secret-anik.jpg</strong> to display your secret photo.</div>
 </div>
 <div class="cert-hint">Tap photo to zoom in / out</div>
 <button type="button" class="modal-close-btn" onclick="closeSecretModal()">Close</button>
@@ -489,8 +579,8 @@ h1{font-size:23px}
 
 <script>
 let toastTimer;
-let birdClicks=0;
-let birdResetTimer;
+let doveClicks=0;
+let doveResetTimer;
 let loveHoldTimer=null;
 let loveTriggered=false;
 
@@ -625,6 +715,30 @@ function openQR(){
 }
 function closeQR(){document.getElementById('qrBackdrop').classList.remove('open');}
 
+/* Theme */
+function applyTheme(theme){
+  const dark=theme==='dark';
+  document.documentElement.setAttribute('data-theme',theme);
+  document.getElementById('themeKnob').textContent=dark?'🌙':'☀️';
+  document.getElementById('themeSwitch').setAttribute('aria-checked',String(dark));
+  document.querySelector('meta[name="theme-color"]').content=dark?'#0a1120':'#eef5ff';
+}
+function toggleTheme(){
+  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(next);
+  try{localStorage.setItem('cardTheme',next);}catch(e){}
+}
+applyTheme(document.documentElement.getAttribute('data-theme'));
+
+/* Certificate: opens on double click / double tap */
+let lastCertClick=0;
+function handleCertClick(event){
+  if(event.detail===0){openCertModal();return;} /* keyboard */
+  const now=Date.now();
+  if(now-lastCertClick<500){lastCertClick=0;openCertModal();}
+  else lastCertClick=now;
+}
+
 /* Certificate */
 function openCertModal(){
   document.getElementById('certImage').classList.remove('zoomed');
@@ -636,22 +750,20 @@ function closeCertModal(){
 }
 function toggleCertZoom(img){img.classList.toggle('zoomed');}
 
-/* Secret photo: 5 clicks */
-function handleBirdClick(){
-  birdClicks++;
+/* Secret photo: 6 taps on the dove */
+function handleDoveClick(){
+  if(loveTriggered){loveTriggered=false;return;}
   const counter=document.getElementById('easterCounter');
-  if(counter)counter.textContent=birdClicks+'/5';
-  clearTimeout(birdResetTimer);
-  if(birdClicks>=5){
-    birdClicks=0;
-    if(counter)counter.textContent='';
+  dove.classList.remove('tapped');void dove.offsetWidth;dove.classList.add('tapped');
+  doveClicks++;
+  counter.textContent=doveClicks+'/6';
+  clearTimeout(doveResetTimer);
+  if(doveClicks>=6){
+    doveClicks=0;counter.textContent='';
     openSecretModal();
     return;
   }
-  birdResetTimer=setTimeout(()=>{
-    birdClicks=0;
-    if(counter)counter.textContent='';
-  },3000);
+  doveResetTimer=setTimeout(()=>{doveClicks=0;counter.textContent='';},3000);
 }
 function openSecretModal(){
   document.getElementById('secretImage').classList.remove('zoomed');
@@ -673,6 +785,9 @@ function startLoveHold(event){
   dove.classList.add('holding');
   loveHoldTimer=setTimeout(()=>{
     loveTriggered=true;
+    doveClicks=0;
+    clearTimeout(doveResetTimer);
+    document.getElementById('easterCounter').textContent='';
     dove.classList.remove('holding');
     openLoveModal();
   },3000);
@@ -684,6 +799,7 @@ function cancelLoveHold(){
   }
   dove.classList.remove('holding');
 }
+dove.addEventListener('click',handleDoveClick);
 dove.addEventListener('pointerdown',startLoveHold);
 dove.addEventListener('pointerup',cancelLoveHold);
 dove.addEventListener('pointercancel',cancelLoveHold);
